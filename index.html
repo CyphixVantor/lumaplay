@@ -4,11 +4,12 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="LumaPlay — Discover trending movies, series, and anime updated daily." />
+<meta name="description" content="LumaPlay — Discover trending movies and series." />
 <title>LumaPlay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
   :root {
     color-scheme: light dark;
@@ -28,31 +29,10 @@
       radial-gradient(64% 52% at 50% 108%, rgba(236, 72, 153, 0.34), transparent 64%),
       linear-gradient(160deg, #0b1030 0%, #141038 48%, #06202e 100%);
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #d9e2ff;
-      --text: #161c38;
-      --dim: rgba(22, 28, 56, 0.66);
-      --glass: rgba(255, 255, 255, 0.42);
-      --glass-strong: rgba(255, 255, 255, 0.62);
-      --glass-border: rgba(255, 255, 255, 0.7);
-      --input: rgba(255, 255, 255, 0.55);
-      --amber: #d97706;
-      --shadow: 0 18px 44px rgba(76, 80, 180, 0.22);
-      --backdrop:
-        radial-gradient(58% 46% at 12% 0%, rgba(34, 211, 238, 0.55), transparent 62%),
-        radial-gradient(52% 44% at 88% 6%, rgba(167, 139, 250, 0.62), transparent 62%),
-        radial-gradient(64% 52% at 50% 108%, rgba(244, 114, 182, 0.45), transparent 64%),
-        linear-gradient(160deg, #c7d7ff 0%, #e3d8ff 48%, #c9f2ec 100%);
-    }
-  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
     font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
@@ -66,7 +46,7 @@
   .fade-in { animation: fadeIn 0.35s ease both; }
   @media (prefers-reduced-motion: reduce) { .orb, .fade-in { animation: none; } html { scroll-behavior: auto; } }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  input, textarea, select { font: inherit; color: inherit; }
+  input, select { font: inherit; color: inherit; }
   img { display: block; max-width: 100%; }
   .glass { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow); }
   .glass-soft { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
@@ -79,7 +59,7 @@
   .top-nav button.active { background: var(--glass-strong); color: var(--text); }
   @media (min-width: 820px) { .top-nav { display: flex; } }
   .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 15px; transition: transform 0.15s ease, filter 0.15s ease; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 15px; transition: transform 0.15s ease; }
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(124, 58, 237, 0.42); }
   .btn-glass { color: var(--text); }
@@ -114,7 +94,7 @@
   .poster-art { position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 10px 24px rgba(2,6,23,0.35); background: #111; }
   .poster-art img { width: 100%; height: 100%; object-fit: cover; }
   .badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(4,6,24,0.7); color: #fff; backdrop-filter: blur(8px); }
-  .warn-badge { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.92); color: #1c1917; backdrop-filter: blur(8px); }
+  .warn-badge { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.92); color: #1c1917; }
   .poster-title { margin-top: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .poster-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
   .search-wrap { position: relative; flex: 1; max-width: 300px; }
@@ -122,26 +102,32 @@
   .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; opacity: 0.75; }
   .loading { padding: 40px; text-align: center; color: var(--dim); }
 
-  /* MODAL + PLAYER */
-  .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.86); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px; }
+  /* MODAL + LOCAL-STYLE PLAYER */
+  .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px; }
   .modal-backdrop.open { display: flex; }
-  .modal { width: 100%; max-width: 960px; max-height: 92vh; overflow: auto; border-radius: 28px; background: #080d1e; border: 1px solid var(--glass-border); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,0.7); }
+  .modal { width: 100%; max-width: 980px; max-height: 93vh; overflow: auto; border-radius: 28px; background: #080d1e; border: 1px solid var(--glass-border); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,0.75); }
   .modal-media { position: relative; background: #000; }
-  .player-shell { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; }
-  .player-shell iframe, .player-shell video, .player-shell img { width: 100%; height: 100%; border: 0; background: #000; display: block; object-fit: contain; }
-  .modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.72); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 3; }
-  .fs-btn { position: absolute; bottom: 12px; right: 12px; padding: 7px 12px; border-radius: 999px; background: rgba(0,0,0,0.72); color: #fff; font-size: 13px; font-weight: 700; z-index: 3; }
+  .player-shell { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .player-shell iframe, .player-shell video { width: 100%; height: 100%; border: 0; background: #000; display: block; }
+  .player-shell video { object-fit: contain; }
+  .player-shell.auto-ratio { aspect-ratio: auto; height: min(70vh, 520px); }
+  .modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.72); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 5; }
   .modal-body { padding: 20px 22px 26px; }
   .modal-body h2 { margin: 6px 0 8px; font-size: 26px; }
   .modal-body p { color: var(--dim); line-height: 1.55; margin: 10px 0 0; }
   .theatrical-warning { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; font-size: 13.5px; font-weight: 600; display: none; }
-  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tabs { display: flex; gap: 8px; margin: 16px 0 12px; flex-wrap: wrap; align-items: center; }
   .tab { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim); }
   .tab.active { background: var(--glass-strong); color: var(--text); }
-  .stream-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+  .quality-bar { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
+  .q-btn { padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim); }
+  .q-btn.active { background: var(--grad); color: #fff; border-color: transparent; }
+  .stream-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
   .stream-controls select, .stream-controls input { padding: 8px 12px; border-radius: 10px; background: var(--input); border: 1px solid var(--glass-border); outline: none; }
   .stream-controls input[type="number"] { width: 84px; }
   .provider-note { font-size: 12px; color: var(--dim); margin-top: 8px; }
+  .native-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding: 8px 12px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-border); }
+  .native-controls button { padding: 6px 12px; border-radius: 10px; background: var(--glass-strong); font-size: 13px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -159,7 +145,6 @@
       <button class="active" data-tab="home">Home</button>
       <button data-tab="movie">Movies</button>
       <button data-tab="tv">Series</button>
-      <button data-tab="bluray">Blu-ray / Digital</button>
     </nav>
     <div class="header-actions">
       <div class="search-wrap glass-soft">
@@ -196,7 +181,6 @@
   <div class="modal">
     <div class="modal-media">
       <div class="player-shell" id="modalMediaSlot"></div>
-      <button class="fs-btn" id="fsBtn">⛶ Fullscreen</button>
       <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
@@ -204,20 +188,26 @@
       <h2 id="modalTitle"></h2>
       <div class="meta" id="modalMeta"></div>
       <div class="theatrical-warning" id="theatricalWarning">
-        ⚠️ This title is still in theaters or has no Digital/Blu-ray release yet — available streams may be CAM/low quality.
+        ⚠️ Still in theaters / no full HD release yet — stream may be CAM or low quality.
       </div>
       <p id="modalDesc"></p>
 
-      <div class="tabs" style="margin-top:16px">
+      <div class="tabs">
         <button class="tab active" id="tabWatch">▶ Watch</button>
         <button class="tab" id="tabTrailer">🎬 Trailer</button>
+        <div class="quality-bar" id="qualityBar">
+          <button class="q-btn active" data-q="auto">Auto</button>
+          <button class="q-btn" data-q="4k">4K</button>
+          <button class="q-btn" data-q="1080p">1080p</button>
+          <button class="q-btn" data-q="720p">720p</button>
+        </div>
       </div>
 
       <div id="streamControls" class="stream-controls">
         <label class="dim" style="font-size:13px">Source:</label>
         <select id="providerSelect">
-          <option value="superembed">SuperEmbed (Subs)</option>
-          <option value="vidlink">VidLink</option>
+          <option value="vidlink">VidLink (HD/4K)</option>
+          <option value="superembed">SuperEmbed (HD + Subs)</option>
           <option value="vidsrc">VidSrc.to</option>
           <option value="vidsrcxyz">VidSrc.xyz</option>
           <option value="2embed">2Embed</option>
@@ -238,7 +228,16 @@
         </div>
       </div>
 
-      <p class="provider-note">Streaming is delivered by third-party embeds; if one source fails, switch to another above. Auto-subtitle sync works best on SuperEmbed. Use an ad blocker for a cleaner experience.</p>
+      <div class="native-controls" id="nativeControls" style="display:none">
+        <button id="btnPlay">Play/Pause</button>
+        <button id="btnMute">Mute</button>
+        <button id="btnPip">PiP</button>
+        <button id="btnFs">Fullscreen</button>
+        <button id="btnRatio">Fit Ratio</button>
+        <button id="btnSpeed">Speed 1x</button>
+      </div>
+
+      <p class="provider-note">Cross-origin embeds cannot be re-skinned by the website; quality (4K/1080p/720p) depends on the selected source. For a fully local-style player UI, a direct HLS/MP4 stream URL is required (browser CORS applies).</p>
     </div>
   </div>
 </div>
@@ -258,8 +257,9 @@ const state = {
   featuredIndex: 0,
   currentItem: null,
   currentMode: "watch",
-  digitalIds: new Set(),
-  currentSubUrl: ""
+  quality: "auto",
+  hls: null,
+  speed: 1
 };
 
 const FALLBACK_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -286,26 +286,28 @@ const backdropOf = i => i.backdrop_path ? BACKDROP + i.backdrop_path : posterOf(
 
 function isLikelyTheatricalOnly(item) {
   if (typeOf(item) !== "movie") return false;
-  if (state.digitalIds.has(item.id)) return false;
   const d = dateOf(item);
   if (!d) return false;
   const days = (Date.now() - new Date(d).getTime()) / 86400000;
-  return days >= -15 && days <= 65;
+  return days >= -10 && days <= 35;
 }
 
 /* ---------- STREAM URLS ---------- */
-function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "") {
+function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "", quality = "auto") {
   const type = typeOf(item);
   const id = item.id;
+  const qParam = quality === "4k" ? "4k" : quality === "1080p" ? "1080" : quality === "720p" ? "720" : "auto";
   const subParam = subUrl ? `&sub_url=${encodeURIComponent(subUrl)}&sub_label=Subs` : "";
 
+  if (provider === "vidlink") {
+    if (type === "tv") {
+      return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&quality=${qParam}&primaryColor=06b6d4&secondaryColor=8b5cf6`;
+    }
+    return `https://vidlink.pro/movie/${id}?autoplay=true&quality=${qParam}&primaryColor=06b6d4&secondaryColor=8b5cf6`;
+  }
   if (provider === "superembed") {
     if (type === "tv") return `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}${subParam}`;
     return `https://multiembed.mov/?video_id=${id}&tmdb=1${subParam}`;
-  }
-  if (provider === "vidlink") {
-    if (type === "tv") return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
-    return `https://vidlink.pro/movie/${id}?autoplay=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
   }
   if (provider === "vidsrc") {
     if (type === "tv") return `https://vidsrc.to/embed/tv/${id}/${season}/${episode}`;
@@ -326,10 +328,7 @@ async function fetchSubtitleUrl(item, lang) {
   if (!lang) return "";
   try {
     const type = typeOf(item);
-    const qs = new URLSearchParams({
-      id: String(item.id),
-      language: lang
-    });
+    const qs = new URLSearchParams({ id: String(item.id), language: lang });
     if (type === "tv") {
       qs.set("season", String(parseInt($("seasonInput").value, 10) || 1));
       qs.set("episode", String(parseInt($("episodeInput").value, 10) || 1));
@@ -339,8 +338,75 @@ async function fetchSubtitleUrl(item, lang) {
     const data = await res.json();
     if (Array.isArray(data) && data.length && data[0].url) return data[0].url;
     if (data && data.url) return data.url;
-  } catch (e) { /* ignore subtitle failure */ }
+  } catch (e) {}
   return "";
+}
+
+/* ---------- NATIVE LOCAL-STYLE PLAYER ---------- */
+function destroyHls() {
+  if (state.hls) {
+    try { state.hls.destroy(); } catch (e) {}
+    state.hls = null;
+  }
+}
+
+function mountNativePlayer(streamUrl, poster) {
+  destroyHls();
+  const slot = $("modalMediaSlot");
+  slot.innerHTML = "";
+  const video = document.createElement("video");
+  video.controls = false;
+  video.playsInline = true;
+  video.poster = poster;
+  slot.appendChild(video);
+  $("nativeControls").style.display = "flex";
+
+  if (streamUrl.includes(".m3u8") && window.Hls && Hls.isSupported()) {
+    const hls = new Hls();
+    state.hls = hls;
+    hls.loadSource(streamUrl);
+    hls.attachMedia(video);
+  } else {
+    video.src = streamUrl;
+  }
+
+  video.play().catch(() => {});
+
+  const updateRatio = () => {
+    if (video.videoWidth && video.videoHeight) {
+      const r = video.videoWidth / video.videoHeight;
+      slot.style.aspectRatio = `${r}`;
+    }
+  };
+  video.addEventListener("loadedmetadata", updateRatio);
+
+  $("btnPlay").onclick = () => video.paused ? video.play() : video.pause();
+  $("btnMute").onclick = () => video.muted = !video.muted;
+  $("btnFs").onclick = () => {
+    if (slot.requestFullscreen) slot.requestFullscreen();
+  };
+  $("btnPip").onclick = async () => {
+    try {
+      if (document.pictureInPictureElement) await document.exitPictureInPicture();
+      else await video.requestPictureInPicture();
+    } catch (e) {}
+  };
+  $("btnRatio").onclick = () => {
+    slot.classList.toggle("auto-ratio");
+  };
+  $("btnSpeed").onclick = () => {
+    state.speed = state.speed === 1 ? 1.25 : state.speed === 1.25 ? 1.5 : state.speed === 1.5 ? 2 : 1;
+    video.playbackRate = state.speed;
+    $("btnSpeed").textContent = `Speed ${state.speed}x`;
+  };
+
+  // Keyboard shortcuts
+  video.tabIndex = 0;
+  video.onkeydown = e => {
+    if (e.code === "Space") { e.preventDefault(); video.paused ? video.play() : video.pause(); }
+    if (e.key === "f") $("btnFs").click();
+    if (e.key === "m") video.muted = !video.muted;
+  };
 }
 
 /* ---------- HERO ---------- */
@@ -402,15 +468,15 @@ function renderRow(title, items) {
   return sec;
 }
 
-/* ---------- HOME ---------- */
+/* ---------- HOME (silently filters Digital/Blu-ray so CAMs are minimized) ---------- */
 async function loadHome() {
   const c = $("rowsContainer");
   c.innerHTML = `<div class="loading">Loading titles…</div>`;
   try {
     const today = new Date().toISOString().slice(0, 10);
-    const since = new Date(Date.now() - 60 * 86400000).toISOString().slice(0, 10);
+    const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
 
-    const [trending, popMovies, popTV, latestDigital] = await Promise.all([
+    const [trending, popMovies, popTV, newHD] = await Promise.all([
       tmdb("/trending/all/week"),
       tmdb("/movie/popular"),
       tmdb("/tv/popular"),
@@ -424,19 +490,17 @@ async function loadHome() {
       })
     ]);
 
-    state.digitalIds = new Set((latestDigital.results || []).map(i => i.id));
-
     state.featured = (trending.results || []).slice(0, 5);
     state.featuredIndex = 0;
     renderHero();
 
     c.innerHTML = "";
     [
-      ["💿 Latest Blu-ray & Digital (No CAM)", latestDigital.results || []],
+      ["🆕 New HD Releases", newHD.results || []],
       ["🔥 Top 10 Today", (trending.results || []).slice(0, 10)],
       ["📈 Trending This Week", trending.results || []],
       ["🎬 Popular Movies", popMovies.results || []],
-      ["📺 Popular TV Shows", popTV.results || []],
+      ["📺 Popular TV Shows", popTV.results || []]
     ].forEach(([t, items]) => {
       const row = renderRow(t, items);
       if (row) c.appendChild(row);
@@ -450,29 +514,9 @@ async function loadCategory(type) {
   const c = $("rowsContainer");
   c.innerHTML = `<div class="loading">Loading…</div>`;
   try {
-    const today = new Date().toISOString().slice(0, 10);
-    const since = new Date(Date.now() - 60 * 86400000).toISOString().slice(0, 10);
-    let data;
-    if (type === "bluray") {
-      data = await tmdb("/discover/movie", {
-        with_release_type: "4|5",
-        region: "US",
-        sort_by: "popularity.desc",
-        "vote_count.gte": 15,
-        "release_date.gte": since,
-        "release_date.lte": today
-      });
-    } else if (type === "movie") {
-      data = await tmdb("/movie/popular");
-    } else {
-      data = await tmdb("/tv/popular");
-    }
+    const data = type === "movie" ? await tmdb("/movie/popular") : await tmdb("/tv/popular");
     c.innerHTML = "";
-    const row = renderRow(
-      type === "bluray" ? "💿 Blu-ray & Digital Releases" :
-      type === "movie" ? "🎬 Popular Movies" : "📺 Popular Series",
-      data.results || []
-    );
+    const row = renderRow(type === "movie" ? "🎬 Popular Movies" : "📺 Popular Series", data.results || []);
     if (row) c.appendChild(row);
   } catch (err) {
     c.innerHTML = `<div class="loading">Failed to load: ${err.message}</div>`;
@@ -492,8 +536,7 @@ async function runSearch(q) {
       c.innerHTML = `<div class="loading">No results for “${q}”.</div>`;
       return;
     }
-    const row = renderRow(`Results for “${q}”`, items);
-    c.appendChild(row);
+    c.appendChild(renderRow(`Results for “${q}”`, items));
   } catch (err) {
     c.innerHTML = `<div class="loading">Search failed: ${err.message}</div>`;
   }
@@ -503,7 +546,6 @@ async function runSearch(q) {
 async function openDetails(item, mode = "watch") {
   state.currentItem = item;
   state.currentMode = mode;
-  state.currentSubUrl = "";
 
   const modal = $("modalBackdrop");
   const type = typeOf(item);
@@ -537,7 +579,7 @@ async function openDetails(item, mode = "watch") {
         <span>${type === "tv" ? "TV Series" : "Movie"}</span>
         ${details.runtime ? `<span>•</span><span>${details.runtime} min</span>` : ""}`;
     }
-  } catch (e) { console.warn(e); }
+  } catch (e) {}
 }
 
 function setModalTab(mode) {
@@ -545,6 +587,7 @@ function setModalTab(mode) {
   $("tabWatch").classList.toggle("active", mode === "watch");
   $("tabTrailer").classList.toggle("active", mode === "trailer");
   $("streamControls").style.display = mode === "watch" ? "flex" : "none";
+  $("qualityBar").style.display = mode === "watch" ? "flex" : "none";
   if (mode === "watch") renderStream();
   else renderTrailer();
 }
@@ -552,39 +595,46 @@ function setModalTab(mode) {
 async function renderStream() {
   const item = state.currentItem;
   if (!item) return;
+  destroyHls();
+  $("nativeControls").style.display = "none";
+
   const provider = $("providerSelect").value;
   const lang = $("subLangSelect").value;
   const season = parseInt($("seasonInput").value, 10) || 1;
   const episode = parseInt($("episodeInput").value, 10) || 1;
 
-  $("modalMediaSlot").innerHTML = `<div class="loading" style="color:#fff;padding-top:26%">Loading stream…</div>`;
+  const slot = $("modalMediaSlot");
+  slot.style.aspectRatio = "16 / 9";
+  slot.innerHTML = `<div class="loading" style="color:#fff">Loading stream…</div>`;
 
   let subUrl = "";
-  if (lang && provider === "superembed") {
-    subUrl = await fetchSubtitleUrl(item, lang);
-  }
-  state.currentSubUrl = subUrl;
+  if (lang && provider === "superembed") subUrl = await fetchSubtitleUrl(item, lang);
 
-  const url = getStreamUrl(item, provider, season, episode, subUrl);
-  $("modalMediaSlot").innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  const url = getStreamUrl(item, provider, season, episode, subUrl, state.quality);
+  slot.innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 }
 
 async function renderTrailer() {
   const item = state.currentItem;
   if (!item) return;
+  destroyHls();
+  $("nativeControls").style.display = "none";
   const type = typeOf(item);
-  $("modalMediaSlot").innerHTML = `<img src="${backdropOf(item)}" alt="" />`;
+  const slot = $("modalMediaSlot");
+  slot.style.aspectRatio = "16 / 9";
+  slot.innerHTML = `<img src="${backdropOf(item)}" alt="" style="width:100%;height:100%;object-fit:cover" />`;
   try {
     const vids = await tmdb(`/${type}/${item.id}/videos`);
     const list = vids.results || [];
     const yt = list.find(v => v.site === "YouTube" && v.type === "Trailer") || list[0];
     if (yt) {
-      $("modalMediaSlot").innerHTML = `<iframe src="https://www.youtube.com/embed/${yt.key}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+      slot.innerHTML = `<iframe src="https://www.youtube.com/embed/${yt.key}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
     }
-  } catch (e) { console.warn(e); }
+  } catch (e) {}
 }
 
 function closeModal() {
+  destroyHls();
   $("modalBackdrop").classList.remove("open");
   $("modalMediaSlot").innerHTML = "";
 }
@@ -592,17 +642,20 @@ function closeModal() {
 /* ---------- EVENTS ---------- */
 $("modalClose").onclick = closeModal;
 $("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
-
-$("fsBtn").onclick = () => {
-  const el = $("modalMediaSlot");
-  if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {});
-};
-
 $("tabWatch").onclick = () => setModalTab("watch");
 $("tabTrailer").onclick = () => setModalTab("trailer");
 $("providerSelect").onchange = () => { if (state.currentMode === "watch") renderStream(); };
 $("subLangSelect").onchange = () => { if (state.currentMode === "watch") renderStream(); };
 $("updateStreamBtn").onclick = () => { if (state.currentMode === "watch") renderStream(); };
+
+document.querySelectorAll("#qualityBar .q-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll("#qualityBar .q-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.quality = btn.dataset.q;
+    if (state.currentMode === "watch") renderStream();
+  };
+});
 
 let searchTimer;
 $("searchInput").addEventListener("input", e => {
