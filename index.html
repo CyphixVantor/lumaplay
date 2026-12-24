@@ -532,15 +532,46 @@ async function fetchSubtitleFromSubdl(item, lang) {
     qs.set("episode", String(episode));
   }
 
+  // 1) Try SubDL — test multiple results until one is a real VTT
   try {
     const res = await fetch(`/api/subs?${qs.toString()}`);
     const data = await res.json();
     if (data && data.ok && data.subs && data.subs.length) {
-      const url = window.location.origin + data.subs[0].proxy_url;
-      state.subCache[key] = url;
-      return url;
+      for (const sub of data.subs.slice(0, 8)) {
+        const url = window.location.origin + sub.proxy_url;
+        try {
+          const test = await fetch(url, { method: "GET" });
+          const ct = (test.headers.get("content-type") || "").toLowerCase();
+          if (test.ok && ct.includes("text/vtt")) {
+            state.subCache[key] = url;
+            return url;
+          }
+        } catch (_) {}
+      }
     }
-  } catch (e) {}
+  } catch (_) {}
+
+  // 2) Fallback: Wyzie Subs (works for many Arabic/English tracks)
+  try {
+    const w = new URL("https://sub.wyzie.io/search");
+    w.searchParams.set("id", String(item.id));
+    w.searchParams.set("language", lang);
+    if (type === "tv") {
+      w.searchParams.set("season", String(season));
+      w.searchParams.set("episode", String(episode));
+    }
+    const r = await fetch(w.toString());
+    if (r.ok) {
+      const j = await r.json();
+      const arr = Array.isArray(j) ? j : (j.subtitles || []);
+      const first = arr.find(x => x && x.url);
+      if (first) {
+        state.subCache[key] = first.url;
+        return first.url;
+      }
+    }
+  } catch (_) {}
+
   state.subCache[key] = null;
   return null;
 }
