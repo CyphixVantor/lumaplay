@@ -83,6 +83,14 @@
   .dots button { height: 22px; padding: 8px 0; }
   .dots .dot { display: block; height: 6px; width: 12px; border-radius: 999px; background: rgba(255,255,255,0.4); transition: all 0.25s; }
   .dots button.active .dot { width: 30px; background: #fff; }
+
+  .filter-bar { display: none; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; margin: 16px 0 10px; width: fit-content; max-width: 100%; flex-wrap: wrap; }
+  .filter-bar.show { display: flex; }
+  .filter-bar select { padding: 8px 12px; border-radius: 10px; background: var(--input); border: 1px solid var(--glass-border); outline: none; cursor: pointer; }
+  .grid-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; padding: 4px 0 10px; }
+  .grid-row .poster-card { width: 100%; }
+  #sentinel { height: 60px; }
+
   .row-section { margin-top: 34px; }
   .row-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 14px; }
   .row-section h2 { font-size: 20px; font-weight: 850; margin: 0; }
@@ -101,24 +109,66 @@
   .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; opacity: 0.75; }
   .loading { padding: 40px; text-align: center; color: var(--dim); }
 
+  /* DETAILS MODAL */
   .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 12px; }
   .modal-backdrop.open { display: flex; }
-  .modal { width: 100%; max-width: 940px; max-height: 93vh; overflow: auto; border-radius: 26px; background: #080d1e; border: 1px solid var(--glass-border); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,0.7); }
-  .modal-media { position: relative; background: #000; }
-  .player-shell { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .player-shell iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; }
+  .modal { width: 100%; max-width: 860px; max-height: 92vh; overflow: auto; border-radius: 26px; background: #080d1e; border: 1px solid var(--glass-border); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,0.7); }
+  .modal-hero { position: relative; aspect-ratio: 16/7; background: #000; }
+  .modal-hero img { width: 100%; height: 100%; object-fit: cover; }
+  .modal-hero .scrim { position: absolute; inset: 0; background: linear-gradient(to top, #080d1e 4%, transparent 65%); }
   .modal-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.72); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 6; }
-  .modal-body { padding: 18px 20px 24px; }
-  .modal-body h2 { margin: 6px 0 8px; font-size: 25px; }
+  .modal-body { padding: 16px 20px 24px; }
+  .modal-body h2 { margin: 6px 0 8px; font-size: 26px; }
   .modal-body p { color: var(--dim); line-height: 1.55; margin: 10px 0 0; }
   .theatrical-warning { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; font-size: 13px; font-weight: 600; display: none; }
-  .tabs { display: flex; gap: 8px; margin: 16px 0 12px; flex-wrap: wrap; align-items: center; }
-  .tab { padding: 8px 15px; border-radius: 999px; font-weight: 700; font-size: 14px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim); }
-  .tab.active { background: var(--glass-strong); color: var(--text); }
-  .stream-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .stream-controls select { padding: 8px 10px; border-radius: 10px; background: var(--input); border: 1px solid var(--glass-border); outline: none; max-width: 190px; }
-  .provider-note { font-size: 12px; color: var(--dim); margin-top: 8px; }
-  .sub-status { font-size: 12px; color: #67e8f9; margin-top: 4px; min-height: 16px; }
+  .detail-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+
+  /* DEDICATED WATCH VIEW (Vumeto-style clean player) */
+  .watch-overlay {
+    position: fixed; inset: 0; z-index: 120; display: none;
+    background: radial-gradient(60% 60% at 50% 0%, #111827 0%, #030712 80%);
+    color: #fff; overflow-y: auto;
+  }
+  .watch-overlay.open { display: block; }
+  .watch-topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 12px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    background: rgba(3, 7, 18, 0.85); position: sticky; top: 0; z-index: 5;
+  }
+  .watch-back { font-size: 14px; font-weight: 700; color: #e5e7eb; display: inline-flex; align-items: center; gap: 6px; }
+  .watch-now { font-size: 12px; letter-spacing: 0.06em; color: #9ca3af; display: flex; gap: 8px; align-items: center; }
+  .watch-now strong { color: #fff; font-size: 13px; letter-spacing: 0; }
+  .watch-main { max-width: 1200px; margin: 0 auto; padding: 16px 16px 40px; }
+  .watch-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+  .watch-head h2 { margin: 0; font-size: 22px; }
+  .watch-head .sub { font-size: 13px; color: #9ca3af; margin-top: 4px; }
+  .watch-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .watch-tools select { padding: 8px 10px; border-radius: 10px; background: #111827; border: 1px solid rgba(255,255,255,0.16); color: #fff; max-width: 190px; }
+  .watch-tools button { padding: 8px 12px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); font-size: 13px; font-weight: 700; color: #f3f4f6; }
+  .player-shell { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); }
+  .player-shell iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; }
+  .watch-status { font-size: 12px; color: #67e8f9; min-height: 18px; margin-top: 6px; }
+  .watch-bottom { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .watch-bottom select { padding: 8px 10px; border-radius: 10px; background: #111827; border: 1px solid rgba(255,255,255,0.16); color: #fff; }
+  .watch-bottom button { padding: 8px 13px; border-radius: 10px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); font-weight: 700; font-size: 13px; }
+  .provider-note { font-size: 12px; color: #9ca3af; margin-top: 12px; }
+
+  /* SUBTITLES POPUP (like Vumeto screenshot) */
+  .subs-panel {
+    position: fixed; right: 18px; bottom: 72px; z-index: 130; width: 280px;
+    background: #111318; border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.65); display: none; overflow: hidden; color: #fff;
+  }
+  .subs-panel.open { display: block; }
+  .subs-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,0.08); font-weight: 800; }
+  .subs-head button { color: #9ca3af; font-size: 16px; }
+  .sub-item { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; text-align: start; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+  .sub-item:hover { background: rgba(255,255,255,0.05); }
+  .sub-item.active { background: rgba(6,182,212,0.14); color: #67e8f9; }
+  .sub-item small { display: block; color: #9ca3af; font-size: 11px; font-weight: 500; margin-top: 2px; }
+  .sub-upload { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; font-size: 13px; font-weight: 700; color: #93c5fd; cursor: pointer; }
+  .sub-upload:hover { background: rgba(255,255,255,0.05); }
+  .sub-note { padding: 8px 14px 12px; font-size: 11px; color: #9ca3af; line-height: 1.4; }
 </style>
 </head>
 <body>
@@ -166,13 +216,21 @@
     </div>
   </section>
 
+  <div class="filter-bar glass-soft" id="filterBar">
+    <span class="dim" id="yearLabel" data-i18n="year" style="font-size:13px">Year:</span>
+    <select id="yearSelect" aria-label="Filter by year"></select>
+    <span class="dim" id="browseInfo" style="font-size:12px"></span>
+  </div>
+
   <div id="rowsContainer"><div class="loading">Loading titles…</div></div>
 </main>
 
+<!-- DETAILS MODAL -->
 <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
   <div class="modal">
-    <div class="modal-media">
-      <div class="player-shell" id="modalMediaSlot"></div>
+    <div class="modal-hero">
+      <img id="detailHeroImg" alt="" />
+      <div class="scrim"></div>
       <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
     </div>
     <div class="modal-body">
@@ -184,17 +242,34 @@
       </div>
       <p id="modalDesc"></p>
 
-      <div class="tabs">
-        <button class="tab active" id="tabWatch">▶ Watch</button>
-        <button class="tab" id="tabTrailer">🎬 Trailer</button>
-        <button class="tab" id="tabListBtn">＋ My List</button>
+      <div class="detail-actions">
+        <button class="btn btn-primary" id="detailWatchBtn">▶ Watch Now</button>
+        <button class="btn btn-glass glass-soft" id="detailTrailerBtn">🎬 Trailer</button>
+        <button class="btn btn-glass glass-soft" id="tabListBtn">＋ My List</button>
       </div>
+    </div>
+  </div>
+</div>
 
-      <div id="streamControls" class="stream-controls">
-        <label class="dim" style="font-size:13px" data-i18n="source">Source:</label>
-        <select id="providerSelect">
-          <option value="superembed">SuperEmbed (Auto Subs)</option>
+<!-- DEDICATED WATCH VIEW -->
+<div class="watch-overlay" id="watchOverlay">
+  <div class="watch-topbar">
+    <button class="watch-back" id="watchBackBtn">← Back to details</button>
+    <div class="watch-now"><span>NOW WATCHING</span> <strong id="watchNowTitle"></strong></div>
+  </div>
+
+  <div class="watch-main">
+    <div class="watch-head">
+      <div>
+        <h2 id="watchTitle"></h2>
+        <div class="sub" id="watchSubTitle"></div>
+      </div>
+      <div class="watch-tools">
+        <select id="providerSelect" aria-label="Source">
+          <option value="vidking">VidKing (HD/4K)</option>
+          <option value="vidsrccc">VidSrc.cc (HD/4K)</option>
           <option value="vidlink">VidLink</option>
+          <option value="superembed">SuperEmbed (Auto Subs)</option>
           <option value="vidsrcpm">VidSrc.pm</option>
           <option value="vidsrcto">VidSrc.to</option>
           <option value="vidfast">VidFast</option>
@@ -204,26 +279,59 @@
           <option value="autoembed">AutoEmbed</option>
           <option value="moviesapi">MoviesAPI</option>
         </select>
-        <button class="btn btn-glass glass-soft" id="nextSourceBtn" style="padding:7px 12px;font-size:12.5px">⏭ Next Source</button>
-
-        <label class="dim" style="font-size:13px" data-i18n="subs">Subs:</label>
-        <select id="subLangSelect">
-          <option value="ar">العربية (Arabic)</option>
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="">Off</option>
-        </select>
-
-        <div id="tvControls" style="display:none; gap:8px; align-items:center">
-          <label class="dim" style="font-size:13px" data-i18n="season">Season:</label>
-          <select id="seasonSelect"></select>
-          <label class="dim" style="font-size:13px" data-i18n="episode">Episode:</label>
-          <select id="episodeSelect"></select>
-        </div>
+        <button id="nextSourceBtn">⏭ Next Source</button>
+        <button id="subsBtn">CC Subtitles</button>
+        <button id="watchFsBtn">⛶ Fullscreen</button>
       </div>
-      <div class="sub-status" id="subStatus"></div>
+    </div>
 
-      <p class="provider-note">Auto-failover is enabled: if a source times out or fails, it tries the next provider. SuperEmbed loads Arabic/English subtitles automatically from SubDL. Use Brave/uBlock for clean playback.</p>
+    <div class="player-shell" id="modalMediaSlot"></div>
+    <div class="watch-status" id="subStatus"></div>
+
+    <div class="watch-bottom">
+      <div id="tvControls" style="display:none; gap:8px; align-items:center">
+        <label class="dim" style="font-size:13px" data-i18n="season">Season:</label>
+        <select id="seasonSelect"></select>
+        <label class="dim" style="font-size:13px" data-i18n="episode">Episode:</label>
+        <select id="episodeSelect"></select>
+      </div>
+      <button id="watchTrailerBtn">🎬 Trailer</button>
+      <button id="watchListBtn">＋ My List</button>
+    </div>
+
+    <p class="provider-note">
+      Auto-failover is enabled. Some providers (VidKing/VidSrc.cc/VidLink) default to higher quality — use Next Source if one fails.
+      Auto/Uploaded subtitles work on SuperEmbed; other players have their own CC button inside the iframe.
+    </p>
+  </div>
+
+  <!-- Subtitles popup -->
+  <div class="subs-panel" id="subsPanel">
+    <div class="subs-head">
+      <span>Subtitles</span>
+      <button id="subsCloseBtn">✕</button>
+    </div>
+    <div id="subsList">
+      <button class="sub-item active" data-sub="off">
+        <span>Off<small>Hide subtitles</small></span><span>CC</span>
+      </button>
+      <button class="sub-item" data-sub="ar">
+        <span>العربية<small>Auto SubDL (Arabic)</small></span>
+      </button>
+      <button class="sub-item" data-sub="en">
+        <span>English<small>Auto SubDL</small></span>
+      </button>
+      <button class="sub-item" data-sub="fr">
+        <span>Français<small>Auto SubDL</small></span>
+      </button>
+      <label class="sub-upload" for="subFileInput">
+        <span>⬆ Upload subtitles</span>
+        <span style="color:#6b7280;font-weight:600">SRT · VTT</span>
+      </label>
+      <input id="subFileInput" type="file" accept=".srt,.vtt" hidden />
+    </div>
+    <div class="sub-note" id="subNote">
+      For uploaded or auto Arabic subs, SuperEmbed is selected automatically.
     </div>
   </div>
 </div>
@@ -235,8 +343,9 @@ const POSTER = IMG + "/w500";
 const BACKDROP = IMG + "/w1280";
 
 const PROVIDER_ORDER = [
-  "superembed", "vidlink", "vidsrcpm", "vidsrcto", "vidfast",
-  "embedsu", "vidcore", "2embed", "autoembed", "moviesapi"
+  "vidking", "vidsrccc", "vidlink", "superembed",
+  "vidsrcpm", "vidsrcto", "vidfast", "embedsu",
+  "vidcore", "2embed", "autoembed", "moviesapi"
 ];
 
 const I18N = {
@@ -244,6 +353,7 @@ const I18N = {
     home: "Home", movies: "Movies", series: "Series", anime: "Anime", myList: "My List",
     searchPh: "Search titles...", watch: "▶ Watch Now", trailer: "🎬 Trailer",
     source: "Source:", subs: "Subs:", season: "Season:", episode: "Episode:",
+    year: "Year:", allYears: "All years",
     newHD: "🆕 New HD Releases", top10: "🔥 Top 10 Today", animePop: "🌸 Popular Anime",
     trending: "📈 Trending This Week", popMovies: "🎬 Popular Movies", popTV: "📺 Popular TV Shows",
     animeSeries: "📺 Popular Anime Series", animeMovies: "🎬 Anime Movies",
@@ -254,6 +364,7 @@ const I18N = {
     home: "الرئيسية", movies: "أفلام", series: "مسلسلات", anime: "أنمي", myList: "قائمتي",
     searchPh: "ابحث بالعربية أو الإنجليزية...", watch: "▶ شاهد الآن", trailer: "🎬 الإعلان",
     source: "المصدر:", subs: "الترجمة:", season: "الموسم:", episode: "الحلقة:",
+    year: "السنة:", allYears: "كل السنوات",
     newHD: "🆕 إصدارات HD جديدة", top10: "🔥 الأفضل 10 اليوم", animePop: "🌸 أنمي شائع",
     trending: "📈 الرائج هذا الأسبوع", popMovies: "🎬 أفلام شائعة", popTV: "📺 مسلسلات شائعة",
     animeSeries: "📺 مسلسلات أنمي", animeMovies: "🎬 أفلام أنمي",
@@ -275,8 +386,14 @@ const state = {
   currentSeasons: [],
   seasonEpisodeCache: {},
   subCache: {},
+  subMode: "off",       // off | auto | upload
+  subLang: "ar",        // ar | en | fr
+  uploadedSub: null,    // { name, dataUri, label }
   deadProviders: new Set(JSON.parse(sessionStorage.getItem("luma_dead_prov") || "[]")),
-  streamTimer: null
+  streamTimer: null,
+  browse: {
+    mode: null, page: 1, totalPages: 1, year: "", loading: false, done: false
+  }
 };
 
 const FALLBACK_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -284,36 +401,24 @@ const FALLBACK_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent(
 );
 
 const T = () => I18N[state.lang] || I18N.en;
+const tmdbLang = () => state.lang === "ar" ? "ar" : "en-US";
 
-function tmdbLang() {
-  return state.lang === "ar" ? "ar" : "en-US";
-}
-
-/* ---------- WATCHLIST (localStorage, free, works immediately) ---------- */
+/* ---------- WATCHLIST ---------- */
 function getWatchlist() {
-  try { return JSON.parse(localStorage.getItem("luma_watchlist") || "[]"); }
-  catch { return []; }
+  try { return JSON.parse(localStorage.getItem("luma_watchlist") || "[]"); } catch { return []; }
 }
-function saveWatchlist(arr) {
-  localStorage.setItem("luma_watchlist", JSON.stringify(arr));
-}
+function saveWatchlist(arr) { localStorage.setItem("luma_watchlist", JSON.stringify(arr)); }
 function isInWatchlist(item) {
   return getWatchlist().some(x => x.id === item.id && x.media_type === typeOf(item));
 }
 function toggleWatchlist(item) {
   const list = getWatchlist();
   const idx = list.findIndex(x => x.id === item.id && x.media_type === typeOf(item));
-  if (idx >= 0) {
-    list.splice(idx, 1);
-    saveWatchlist(list);
-    return false;
-  }
+  if (idx >= 0) { list.splice(idx, 1); saveWatchlist(list); return false; }
   list.unshift({
-    id: item.id,
-    media_type: typeOf(item),
-    title: titleOf(item),
+    id: item.id, media_type: typeOf(item), title: titleOf(item),
     poster_path: item.poster_path || null,
-    release_date: dateOf(item),
+    release_date: item.release_date || null,
     first_air_date: item.first_air_date || null,
     vote_average: item.vote_average || 0
   });
@@ -321,6 +426,7 @@ function toggleWatchlist(item) {
   return true;
 }
 
+/* ---------- TMDB ---------- */
 async function tmdb(path, params = {}) {
   const url = new URL(API_BASE, window.location.origin);
   url.searchParams.set("path", path);
@@ -349,18 +455,26 @@ function isLikelyTheatricalOnly(item) {
 }
 
 /* ---------- STREAM URLS ---------- */
-function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "") {
+function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "", subLabel = "Subs") {
   const type = typeOf(item);
   const id = item.id;
-  const subParam = subUrl ? `&sub_url=${encodeURIComponent(subUrl)}&sub_label=Subs` : "";
+  const subParam = subUrl ? `&sub_url=${encodeURIComponent(subUrl)}&sub_label=${encodeURIComponent(subLabel)}` : "";
 
+  if (provider === "vidking") {
+    if (type === "tv") return `https://www.vidking.net/embed/tv/${id}/${season}/${episode}?autoPlay=true`;
+    return `https://www.vidking.net/embed/movie/${id}?autoPlay=true`;
+  }
+  if (provider === "vidsrccc") {
+    if (type === "tv") return `https://vidsrc.cc/v2/embed/tv/${id}/${season}/${episode}?autoPlay=true`;
+    return `https://vidsrc.cc/v2/embed/movie/${id}?autoPlay=true`;
+  }
+  if (provider === "vidlink") {
+    if (type === "tv") return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true`;
+    return `https://vidlink.pro/movie/${id}?autoplay=true`;
+  }
   if (provider === "superembed") {
     if (type === "tv") return `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}${subParam}`;
     return `https://multiembed.mov/?video_id=${id}&tmdb=1${subParam}`;
-  }
-  if (provider === "vidlink") {
-    if (type === "tv") return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
-    return `https://vidlink.pro/movie/${id}?autoplay=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
   }
   if (provider === "vidsrcpm") {
     if (type === "tv") return `https://vidsrc.pm/embed/tv/${id}/${season}/${episode}`;
@@ -397,7 +511,7 @@ function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "") {
   return "";
 }
 
-/* ---------- SUBDL SUBTITLES ---------- */
+/* ---------- SUBDL AUTO FETCH ---------- */
 async function fetchSubtitleFromSubdl(item, lang) {
   if (!lang) return null;
   const type = typeOf(item);
@@ -409,6 +523,7 @@ async function fetchSubtitleFromSubdl(item, lang) {
   const qs = new URLSearchParams({
     mode: "json",
     tmdb_id: String(item.id),
+    title: titleOf(item),
     type,
     lang
   });
@@ -428,6 +543,20 @@ async function fetchSubtitleFromSubdl(item, lang) {
   } catch (e) {}
   state.subCache[key] = null;
   return null;
+}
+
+/* ---------- SRT -> VTT data URI for uploaded subs ---------- */
+function srtToVttDataUri(text) {
+  let t = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  if (t.charCodeAt(0) === 0xfeff) t = t.slice(1);
+  if (!t.trimStart().startsWith("WEBVTT")) {
+    t = "WEBVTT\n\n" + t.replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, "$1.$2");
+  }
+  const bytes = new TextEncoder().encode(t);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  const b64 = btoa(bin);
+  return "data:text/vtt;base64," + b64;
 }
 
 /* ---------- SEASONS / EPISODES ---------- */
@@ -500,7 +629,7 @@ async function populateEpisodes(seasonNumber, preselect = 1) {
   }
 }
 
-/* ---------- I18N APPLY ---------- */
+/* ---------- I18N ---------- */
 function applyI18n() {
   const t = T();
   document.documentElement.lang = state.lang;
@@ -513,6 +642,22 @@ function applyI18n() {
     const k = el.getAttribute("data-i18n");
     if (t[k]) el.textContent = t[k];
   });
+}
+
+/* ---------- YEAR SELECT ---------- */
+function initYearSelect() {
+  const sel = $("yearSelect");
+  if (!sel) return;
+  const current = sel.value;
+  const now = new Date().getFullYear();
+  sel.innerHTML = `<option value="">${T().allYears}</option>`;
+  for (let y = now; y >= 1950; y--) {
+    const opt = document.createElement("option");
+    opt.value = String(y);
+    opt.textContent = String(y);
+    sel.appendChild(opt);
+  }
+  if (current) sel.value = current;
 }
 
 /* ---------- HERO ---------- */
@@ -540,8 +685,8 @@ function renderHero() {
     dots.appendChild(b);
   });
 
-  $("heroWatchBtn").onclick = () => openDetails(item, "watch");
-  $("heroTrailerBtn").onclick = () => openDetails(item, "trailer");
+  $("heroWatchBtn").onclick = () => openWatch(item, "watch");
+  $("heroTrailerBtn").onclick = () => openWatch(item, "trailer");
 }
 
 /* ---------- CARDS ---------- */
@@ -557,7 +702,7 @@ function makeCard(item) {
     </div>
     <div class="poster-title">${titleOf(item)}</div>
     <div class="poster-sub">${(dateOf(item) || "").slice(0, 4)} • ${typeOf(item) === "tv" ? "TV" : "Movie"}</div>`;
-  card.onclick = () => openDetails(item, "watch");
+  card.onclick = () => openDetails(item);
   return card;
 }
 
@@ -573,10 +718,88 @@ function renderRow(title, items) {
   return sec;
 }
 
+/* ---------- DISCOVER INFINITE SCROLL ---------- */
+async function fetchDiscover(mode, page, year) {
+  const params = {
+    page,
+    sort_by: "popularity.desc",
+    include_adult: "false",
+    "vote_count.gte": 10
+  };
+
+  if (year) {
+    if (mode === "movie") params.primary_release_year = year;
+    else params.first_air_date_year = year;
+  }
+
+  if (mode === "anime") {
+    params.with_genres = "16";
+    params.with_original_language = "ja";
+  }
+
+  const path = mode === "movie" ? "/discover/movie" : "/discover/tv";
+  const data = await tmdb(path, params);
+  const mapped = (data.results || []).map(i => ({
+    ...i,
+    media_type: mode === "movie" ? "movie" : "tv"
+  }));
+  return { ...data, results: mapped };
+}
+
+function appendBrowseItems(items) {
+  const c = $("rowsContainer");
+  let grid = $("browseGrid");
+  if (!grid) {
+    grid = document.createElement("div");
+    grid.id = "browseGrid";
+    grid.className = "grid-row";
+    c.appendChild(grid);
+  }
+  items.forEach(item => grid.appendChild(makeCard(item)));
+}
+
+async function loadBrowsePage(reset = false) {
+  const b = state.browse;
+  if (!["movie", "tv", "anime"].includes(b.mode)) return;
+
+  if (reset) {
+    b.page = 1;
+    b.totalPages = 1;
+    b.done = false;
+    b.loading = false;
+    $("rowsContainer").innerHTML = "";
+    b.year = $("yearSelect").value || "";
+  }
+
+  if (b.loading || b.done) return;
+  if (b.page > 500) { b.done = true; return; }
+
+  b.loading = true;
+  $("browseInfo").textContent = T().loading;
+
+  try {
+    const data = await fetchDiscover(b.mode, b.page, b.year);
+    const items = data.results || [];
+    b.totalPages = data.total_pages || 1;
+
+    appendBrowseItems(items);
+    $("browseInfo").textContent = `${b.year || T().allYears} • ${items.length} loaded`;
+
+    b.page++;
+    if (b.page > b.totalPages || b.page > 500) b.done = true;
+  } catch (err) {
+    $("browseInfo").textContent = err.message;
+    b.done = true;
+  } finally {
+    b.loading = false;
+  }
+}
+
+/* ---------- HOME ---------- */
 async function fetchAnimeLists() {
   const [animeTV, animeMovies] = await Promise.all([
-    tmdb("/discover/tv", { with_genres: "16", with_origin_country: "JP", sort_by: "popularity.desc", "vote_count.gte": 20 }),
-    tmdb("/discover/movie", { with_genres: "16", with_origin_country: "JP", sort_by: "popularity.desc", "vote_count.gte": 20 })
+    tmdb("/discover/tv", { with_genres: "16", with_original_language: "ja", sort_by: "popularity.desc", "vote_count.gte": 20 }),
+    tmdb("/discover/movie", { with_genres: "16", with_original_language: "ja", sort_by: "popularity.desc", "vote_count.gte": 20 })
   ]);
   return {
     tvList: (animeTV.results || []).map(i => ({ ...i, media_type: "tv" })),
@@ -584,11 +807,14 @@ async function fetchAnimeLists() {
   };
 }
 
-/* ---------- HOME ---------- */
 async function loadHome() {
   const c = $("rowsContainer");
   const t = T();
+  $("filterBar").classList.remove("show");
+  state.browse.mode = null;
+  state.browse.done = true;
   c.innerHTML = `<div class="loading">${t.loading}</div>`;
+
   try {
     const today = new Date().toISOString().slice(0, 10);
     const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
@@ -628,58 +854,52 @@ async function loadHome() {
   }
 }
 
-/* ---------- CATEGORY ---------- */
+/* ---------- CATEGORY / LIST ---------- */
 async function loadCategory(type) {
   const c = $("rowsContainer");
   const t = T();
-  c.innerHTML = `<div class="loading">${t.loading}</div>`;
-  try {
+
+  if (type === "list") {
+    $("filterBar").classList.remove("show");
+    state.browse.mode = null;
+    state.browse.done = true;
     c.innerHTML = "";
-    if (type === "list") {
-      const list = getWatchlist();
-      if (!list.length) {
-        c.innerHTML = `<div class="loading">${t.noList}</div>`;
-        return;
-      }
-      const row = renderRow(t.myList, list);
-      if (row) c.appendChild(row);
+    const list = getWatchlist();
+    if (!list.length) {
+      c.innerHTML = `<div class="loading">${t.noList}</div>`;
       return;
     }
-    if (type === "anime") {
-      const { tvList, movieList } = await fetchAnimeLists();
-      const r1 = renderRow(t.animeSeries, tvList);
-      const r2 = renderRow(t.animeMovies, movieList);
-      if (r1) c.appendChild(r1);
-      if (r2) c.appendChild(r2);
-      return;
-    }
-    if (type === "movie") {
-      const data = await tmdb("/movie/popular");
-      const row = renderRow(t.popMovies, data.results || []);
-      if (row) c.appendChild(row);
-    } else {
-      const data = await tmdb("/tv/popular");
-      const row = renderRow(t.popTV, data.results || []);
-      if (row) c.appendChild(row);
-    }
-  } catch (err) {
-    c.innerHTML = `<div class="loading">Failed to load: ${err.message}</div>`;
+    const row = renderRow(t.myList, list);
+    if (row) c.appendChild(row);
+    return;
   }
+
+  $("filterBar").classList.add("show");
+  state.browse = {
+    mode: type,
+    page: 1,
+    totalPages: 1,
+    year: $("yearSelect").value || "",
+    loading: false,
+    done: false
+  };
+  await loadBrowsePage(true);
 }
 
-/* ---------- SEARCH (supports Arabic & English queries) ---------- */
+/* ---------- SEARCH ---------- */
 async function runSearch(q) {
   const c = $("rowsContainer");
   const t = T();
-  if (!q.trim()) return loadHome();
+  $("filterBar").classList.remove("show");
+  state.browse.mode = null;
+  state.browse.done = true;
   c.innerHTML = `<div class="loading">${t.loading}</div>`;
+
   try {
-    // Search with both selected language and default fallback if Arabic yields 0
     let data = await tmdb("/search/multi", { query: q, include_adult: "false" });
     let items = (data.results || []).filter(i => i.media_type === "movie" || i.media_type === "tv");
 
     if (!items.length && state.lang === "ar") {
-      // retry without language override (in case English query under Arabic UI)
       const fallback = await fetch(`/api/tmdb?path=/search/multi&query=${encodeURIComponent(q)}&language=en-US&include_adult=false`).then(r => r.json());
       items = (fallback.results || []).filter(i => i.media_type === "movie" || i.media_type === "tv");
     }
@@ -696,25 +916,24 @@ async function runSearch(q) {
   }
 }
 
-/* ---------- DETAILS ---------- */
-function updateListButton() {
+/* ---------- DETAILS MODAL ---------- */
+function updateListButtons() {
   const item = state.currentItem;
   if (!item) return;
   const inList = isInWatchlist(item);
   $("tabListBtn").textContent = inList ? T().inList : T().addList;
   $("tabListBtn").classList.toggle("active", inList);
+  $("watchListBtn").textContent = inList ? T().inList : T().addList;
 }
 
-async function openDetails(item, mode = "watch") {
+async function openDetails(item) {
   state.currentItem = item;
-  state.currentMode = mode;
   state.currentSeasons = [];
-
   const modal = $("modalBackdrop");
   const type = typeOf(item);
   const id = item.id;
-  const t = T();
 
+  $("detailHeroImg").src = backdropOf(item);
   $("modalKicker").textContent = (type === "tv" ? "TV SERIES" : "MOVIE") + " // DETAILS";
   $("modalTitle").textContent = titleOf(item);
   $("modalMeta").innerHTML = `
@@ -724,23 +943,12 @@ async function openDetails(item, mode = "watch") {
     <span>${type === "tv" ? (state.lang === "ar" ? "مسلسل" : "TV Series") : (state.lang === "ar" ? "فيلم" : "Movie")}</span>`;
   $("modalDesc").textContent = item.overview || (state.lang === "ar" ? "لا يوجد وصف متاح." : "No description available.");
   $("theatricalWarning").style.display = isLikelyTheatricalOnly(item) ? "block" : "none";
-  $("tvControls").style.display = type === "tv" ? "flex" : "none";
-  $("subStatus").textContent = "";
-
-  if (type === "tv") {
-    $("seasonSelect").innerHTML = `<option value="1">1</option>`;
-    $("episodeSelect").innerHTML = `<option value="1">1</option>`;
-  }
-
-  // Default subtitle language to Arabic
-  $("subLangSelect").value = state.lang === "ar" ? "ar" : "ar";
-  updateListButton();
-
-  setModalTab(mode);
+  updateListButtons();
   modal.classList.add("open");
 
   try {
     const details = await tmdb(`/${type}/${id}`);
+    if (state.currentItem && state.currentItem.id !== id) return;
     if (details.overview) $("modalDesc").textContent = details.overview;
     if (details.vote_average) {
       $("modalMeta").innerHTML = `
@@ -751,32 +959,63 @@ async function openDetails(item, mode = "watch") {
         ${details.runtime ? `<span>•</span><span>${details.runtime} min</span>` : ""}`;
     }
 
-    if (type === "tv" && state.currentItem && state.currentItem.id === id) {
+    if (type === "tv") {
       let seasons = details.seasons || [];
       if (!seasons.length && details.number_of_seasons) {
         seasons = Array.from({ length: details.number_of_seasons }, (_, i) => ({ season_number: i + 1 }));
       }
       populateSeasons(seasons);
-      if (state.currentMode === "watch") renderStream(true);
     }
   } catch (e) {}
 }
 
-function setModalTab(mode) {
+/* ---------- WATCH VIEW ---------- */
+function openWatch(item, mode = "watch") {
+  state.currentItem = item;
   state.currentMode = mode;
-  $("tabWatch").classList.toggle("active", mode === "watch");
-  $("tabTrailer").classList.toggle("active", mode === "trailer");
-  $("streamControls").style.display = mode === "watch" ? "flex" : "none";
-  if (mode === "watch") renderStream(true);
-  else renderTrailer();
+  $("modalBackdrop").classList.remove("open");
+  $("watchOverlay").classList.add("open");
+  $("subsPanel").classList.remove("open");
+
+  const type = typeOf(item);
+  $("watchNowTitle").textContent = titleOf(item);
+  $("watchTitle").textContent = titleOf(item);
+  $("watchSubTitle").textContent = `${(dateOf(item) || "").slice(0, 4)} • ${type === "tv" ? "Series" : "Movie"}`;
+  $("tvControls").style.display = type === "tv" ? "flex" : "none";
+  updateListButtons();
+
+  if (type === "tv" && !state.currentSeasons.length) {
+    $("seasonSelect").innerHTML = `<option value="1">1</option>`;
+    $("episodeSelect").innerHTML = `<option value="1">1</option>`;
+    tmdb(`/tv/${item.id}`).then(details => {
+      if (!state.currentItem || state.currentItem.id !== item.id) return;
+      let seasons = details.seasons || [];
+      if (!seasons.length && details.number_of_seasons) {
+        seasons = Array.from({ length: details.number_of_seasons }, (_, i) => ({ season_number: i + 1 }));
+      }
+      populateSeasons(seasons);
+      if (state.currentMode === "watch") renderStream(false);
+    }).catch(() => {});
+  }
+
+  startMode(mode);
 }
 
-/* ---------- STREAM WITH FAILOVER + SUBDL ---------- */
+function startMode(mode) {
+  state.currentMode = mode;
+  $("subStatus").textContent = "";
+  if (mode === "watch") {
+    renderStream(true);
+  } else {
+    renderTrailer();
+  }
+}
+
+/* ---------- STREAM FAILOVER ---------- */
 function markProviderDead(p) {
   state.deadProviders.add(p);
   sessionStorage.setItem("luma_dead_prov", JSON.stringify([...state.deadProviders]));
 }
-
 function pickNextProvider(current) {
   const idx = PROVIDER_ORDER.indexOf(current);
   for (let i = 1; i <= PROVIDER_ORDER.length; i++) {
@@ -788,46 +1027,57 @@ function pickNextProvider(current) {
 
 async function renderStream(resetProvider = false) {
   const item = state.currentItem;
-  if (!item) return;
+  if (!item || state.currentMode !== "watch") return;
   clearTimeout(state.streamTimer);
 
   if (resetProvider) {
     const sel = $("providerSelect").value;
-    if (state.deadProviders.has(sel)) {
-      const next = pickNextProvider(sel);
-      $("providerSelect").value = next;
-    }
+    if (state.deadProviders.has(sel)) $("providerSelect").value = pickNextProvider(sel);
   }
 
-  const provider = $("providerSelect").value;
-  const lang = $("subLangSelect").value;
+  let provider = $("providerSelect").value;
   const season = getSelectedSeason();
   const episode = getSelectedEpisode();
 
   const slot = $("modalMediaSlot");
-  slot.innerHTML = `<div class="loading" style="color:#fff">${T().loading}</div>`;
+  slot.innerHTML = `<div class="loading" style="color:#fff">Preparing stream…</div>`;
   $("subStatus").textContent = "";
 
   let subUrl = "";
-  if (lang && provider === "superembed") {
-    $("subStatus").textContent = state.lang === "ar" ? "جاري جلب الترجمة من SubDL..." : "Fetching subtitle from SubDL...";
-    subUrl = await fetchSubtitleFromSubdl(item, lang);
-    if (subUrl) {
-      $("subStatus").textContent = state.lang === "ar"
-        ? `تم تحميل الترجمة (${lang.toUpperCase()})`
-        : `Subtitle loaded (${lang.toUpperCase()})`;
-    } else {
-      $("subStatus").textContent = state.lang === "ar"
-        ? "لم يتم العثور على ترجمة — استخدم زر CC داخل المشغل"
-        : "No external subtitle found — use CC inside player";
+  let subLabel = "Subs";
+
+  // If user wants auto or uploaded subtitles, force SuperEmbed which supports sub_url
+  if (state.subMode === "auto" || state.subMode === "upload") {
+    if (provider !== "superembed") {
+      provider = "superembed";
+      $("providerSelect").value = "superembed";
     }
-  } else if (lang && provider !== "superembed") {
-    $("subStatus").textContent = state.lang === "ar"
-      ? "لإظهار الترجمة تلقائياً اختر SuperEmbed أو فعّل CC داخل المشغل"
-      : "For auto Arabic subs pick SuperEmbed or enable CC inside the player";
   }
 
-  const url = getStreamUrl(item, provider, season, episode, subUrl);
+  if (provider === "superembed") {
+    if (state.subMode === "upload" && state.uploadedSub) {
+      subUrl = state.uploadedSub.dataUri;
+      subLabel = state.uploadedSub.name || "Uploaded";
+      $("subStatus").textContent = `Subtitle: ${subLabel}`;
+    } else if (state.subMode === "auto" && state.subLang) {
+      $("subStatus").textContent = "Fetching subtitle from SubDL…";
+      subUrl = await fetchSubtitleFromSubdl(item, state.subLang) || "";
+      if (subUrl) {
+        subLabel = state.subLang.toUpperCase();
+        $("subStatus").textContent = `Subtitle loaded (${subLabel})`;
+      } else {
+        $("subStatus").textContent = state.lang === "ar"
+          ? "لم يتم العثور على ترجمة — جرّب مصدراً آخر أو ارفع ملف ترجمة"
+          : "No subtitle found — try another source or upload SRT/VTT";
+      }
+    }
+  } else if (state.subMode !== "off") {
+    $("subStatus").textContent = state.lang === "ar"
+      ? "الترجمة التلقائية/المرفوعة تعمل على SuperEmbed. للمصادر الأخرى استخدم CC داخل المشغل."
+      : "Auto/uploaded subtitles work on SuperEmbed. For other providers use CC inside the player.";
+  }
+
+  const url = getStreamUrl(item, provider, season, episode, subUrl, subLabel);
   slot.innerHTML = `<iframe id="streamFrame" src="${url}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 
   let loaded = false;
@@ -836,14 +1086,13 @@ async function renderStream(resetProvider = false) {
     frame.addEventListener("load", () => { loaded = true; clearTimeout(state.streamTimer); });
   }
 
-  // If iframe doesn't load in 12s, try next provider automatically
   state.streamTimer = setTimeout(() => {
-    if (!loaded) {
+    if (!loaded && state.currentMode === "watch") {
       markProviderDead(provider);
       const next = pickNextProvider(provider);
       if (next && next !== provider) {
         $("providerSelect").value = next;
-        renderStream();
+        renderStream(false);
       }
     }
   }, 12000);
@@ -866,36 +1115,107 @@ async function renderTrailer() {
   } catch (e) {}
 }
 
-function closeModal() {
-  clearTimeout(state.streamTimer);
-  $("modalBackdrop").classList.remove("open");
-  $("modalMediaSlot").innerHTML = "";
+/* ---------- SUBTITLES UI ---------- */
+function updateSubsUI() {
+  document.querySelectorAll("#subsList .sub-item").forEach(btn => {
+    const val = btn.dataset.sub;
+    let active = false;
+    if (val === "off") active = state.subMode === "off";
+    else active = state.subMode === "auto" && state.subLang === val;
+    btn.classList.toggle("active", active);
+  });
+  const note = $("subNote");
+  if (state.subMode === "upload" && state.uploadedSub) {
+    note.textContent = `Uploaded: ${state.uploadedSub.name} — loaded on SuperEmbed.`;
+  } else if (state.subMode === "auto") {
+    note.textContent = `Auto SubDL (${state.subLang.toUpperCase()}) — loads on SuperEmbed.`;
+  } else {
+    note.textContent = "For uploaded or auto Arabic subs, SuperEmbed is selected automatically.";
+  }
+}
+
+/* ---------- TABS ---------- */
+function setTab(tab) {
+  state.tab = tab;
+  state.query = "";
+  $("searchInput").value = "";
+  document.querySelectorAll("#navTabs button").forEach(b => {
+    b.classList.toggle("active", b.dataset.tab === tab);
+  });
+
+  if (tab === "home") loadHome();
+  else loadCategory(tab);
 }
 
 /* ---------- EVENTS ---------- */
-$("modalClose").onclick = closeModal;
-$("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
-$("tabWatch").onclick = () => setModalTab("watch");
-$("tabTrailer").onclick = () => setModalTab("trailer");
-$("tabListBtn").onclick = () => {
-  if (!state.currentItem) return;
-  toggleWatchlist(state.currentItem);
-  updateListButton();
+$("modalClose").onclick = () => $("modalBackdrop").classList.remove("open");
+$("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") $("modalBackdrop").classList.remove("open"); };
+
+$("detailWatchBtn").onclick = () => { if (state.currentItem) openWatch(state.currentItem, "watch"); };
+$("detailTrailerBtn").onclick = () => { if (state.currentItem) openWatch(state.currentItem, "trailer"); };
+$("tabListBtn").onclick = () => { if (!state.currentItem) return; toggleWatchlist(state.currentItem); updateListButtons(); };
+
+$("watchBackBtn").onclick = () => {
+  clearTimeout(state.streamTimer);
+  $("watchOverlay").classList.remove("open");
+  $("subsPanel").classList.remove("open");
+  $("modalMediaSlot").innerHTML = "";
+  if (state.currentItem) openDetails(state.currentItem);
 };
+
+$("watchTrailerBtn").onclick = () => startMode(state.currentMode === "trailer" ? "watch" : "trailer");
+$("watchListBtn").onclick = () => { if (!state.currentItem) return; toggleWatchlist(state.currentItem); updateListButtons(); };
 
 $("providerSelect").onchange = () => { if (state.currentMode === "watch") renderStream(false); };
 $("nextSourceBtn").onclick = () => {
   if (state.currentMode !== "watch") return;
   const cur = $("providerSelect").value;
   markProviderDead(cur);
-  const next = pickNextProvider(cur);
-  $("providerSelect").value = next;
+  $("providerSelect").value = pickNextProvider(cur);
   renderStream(false);
 };
-$("subLangSelect").onchange = () => { if (state.currentMode === "watch") renderStream(false); };
+
+$("subsBtn").onclick = () => $("subsPanel").classList.toggle("open");
+$("subsCloseBtn").onclick = () => $("subsPanel").classList.remove("open");
+
+document.querySelectorAll("#subsList .sub-item").forEach(btn => {
+  btn.onclick = () => {
+    const val = btn.dataset.sub;
+    if (val === "off") {
+      state.subMode = "off";
+      state.uploadedSub = null;
+    } else {
+      state.subMode = "auto";
+      state.subLang = val;
+      state.uploadedSub = null;
+    }
+    updateSubsUI();
+    if (state.currentMode === "watch") renderStream(false);
+  };
+});
+
+$("subFileInput").onchange = async (e) => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const text = await file.text();
+  const dataUri = srtToVttDataUri(text);
+  state.uploadedSub = { name: file.name, dataUri, label: file.name.replace(/\.[^.]+$/, "") };
+  state.subMode = "upload";
+  updateSubsUI();
+  if (state.currentItem) {
+    $("providerSelect").value = "superembed";
+    openWatch(state.currentItem, "watch");
+  }
+  $("subsPanel").classList.add("open");
+};
+
+$("watchFsBtn").onclick = () => {
+  const el = $("modalMediaSlot");
+  if (el && el.requestFullscreen) el.requestFullscreen().catch(() => {});
+};
+
 $("seasonSelect").onchange = async () => {
-  const s = getSelectedSeason();
-  await populateEpisodes(s, 1);
+  await populateEpisodes(getSelectedSeason(), 1);
   if (state.currentMode === "watch") renderStream(false);
 };
 $("episodeSelect").onchange = () => { if (state.currentMode === "watch") renderStream(false); };
@@ -904,8 +1224,8 @@ $("langBtn").onclick = () => {
   state.lang = state.lang === "ar" ? "en" : "ar";
   localStorage.setItem("luma_lang", state.lang);
   applyI18n();
+  initYearSelect();
   if (state.tab === "home") loadHome();
-  else if (state.tab === "list") loadCategory("list");
   else loadCategory(state.tab);
   if (state.query.trim()) runSearch(state.query);
 };
@@ -916,29 +1236,43 @@ $("searchInput").addEventListener("input", e => {
   const val = e.target.value;
   searchTimer = setTimeout(() => {
     state.query = val;
+    if (!val.trim()) {
+      if (state.tab === "home") loadHome();
+      else loadCategory(state.tab);
+      return;
+    }
     runSearch(val);
   }, 320);
 });
 
 document.querySelectorAll("#navTabs button").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#navTabs button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.tab = btn.dataset.tab;
-    state.query = "";
-    $("searchInput").value = "";
-    if (state.tab === "home") loadHome();
-    else loadCategory(state.tab);
-  });
+  btn.addEventListener("click", () => setTab(btn.dataset.tab));
 });
 
-setInterval(() => {
-  if (!state.featured.length) return;
-  state.featuredIndex = (state.featuredIndex + 1) % state.featured.length;
-  renderHero();
-}, 7000);
+$("yearSelect").addEventListener("change", () => {
+  if (!["movie", "tv", "anime"].includes(state.tab)) setTab("movie");
+  state.browse.year = $("yearSelect").value || "";
+  loadBrowsePage(true);
+});
 
+/* ---------- INFINITE SCROLL ---------- */
+const sentinel = document.createElement("div");
+sentinel.id = "sentinel";
+document.querySelector("main").appendChild(sentinel);
+
+const io = new IntersectionObserver((entries) => {
+  if (!entries[0].isIntersecting) return;
+  if (!["movie", "tv", "anime"].includes(state.tab)) return;
+  if (state.query.trim()) return;
+  if (state.browse.loading || state.browse.done) return;
+  loadBrowsePage(false);
+}, { rootMargin: "400px" });
+io.observe(sentinel);
+
+/* ---------- INIT ---------- */
 applyI18n();
+initYearSelect();
+updateSubsUI();
 loadHome();
 </script>
 </body>
