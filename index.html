@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="LumaPlay — Discover trending movies, series, and anime." />
+<meta name="description" content="LumaPlay — Movies, Series, Anime with Arabic & English support." />
 <title>LumaPlay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,31 +28,10 @@
       radial-gradient(64% 52% at 50% 108%, rgba(236, 72, 153, 0.34), transparent 64%),
       linear-gradient(160deg, #0b1030 0%, #141038 48%, #06202e 100%);
   }
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #d9e2ff;
-      --text: #161c38;
-      --dim: rgba(22, 28, 56, 0.66);
-      --glass: rgba(255, 255, 255, 0.42);
-      --glass-strong: rgba(255, 255, 255, 0.62);
-      --glass-border: rgba(255, 255, 255, 0.7);
-      --input: rgba(255, 255, 255, 0.55);
-      --amber: #d97706;
-      --shadow: 0 18px 44px rgba(76, 80, 180, 0.22);
-      --backdrop:
-        radial-gradient(58% 46% at 12% 0%, rgba(34, 211, 238, 0.55), transparent 62%),
-        radial-gradient(52% 44% at 88% 6%, rgba(167, 139, 250, 0.62), transparent 62%),
-        radial-gradient(64% 52% at 50% 108%, rgba(244, 114, 182, 0.45), transparent 64%),
-        linear-gradient(160deg, #c7d7ff 0%, #e3d8ff 48%, #c9f2ec 100%);
-    }
-  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--bg);
-    color: var(--text);
+    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
     font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
@@ -64,161 +43,99 @@
   @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(46px, -34px) scale(1.12); } }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .fade-in { animation: fadeIn 0.35s ease both; }
-  @media (prefers-reduced-motion: reduce) {
-    .orb, .fade-in { animation: none; }
-    html { scroll-behavior: auto; }
-  }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   input, select { font: inherit; color: inherit; }
   img { display: block; max-width: 100%; }
-  .glass {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: blur(18px) saturate(1.6);
-    backdrop-filter: blur(18px) saturate(1.6);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow);
-  }
-  .glass-soft {
-    background: var(--glass);
-    border: 1px solid var(--glass-border);
-    -webkit-backdrop-filter: blur(14px) saturate(1.5);
-    backdrop-filter: blur(14px) saturate(1.5);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  }
+  .glass { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow); }
+  .glass-soft { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); }
   header { position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top, 0px); }
-  .header-bar {
-    margin: 12px auto 0; max-width: 1240px; width: calc(100% - 24px);
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 14px; border-radius: 22px;
-  }
-  .wordmark { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; padding: 4px 2px; white-space: nowrap; }
+  .header-bar { margin: 12px auto 0; max-width: 1280px; width: calc(100% - 24px); display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 22px; flex-wrap: wrap; }
+  .wordmark { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; }
   .wordmark .play { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .top-nav { display: none; gap: 4px; margin-left: 14px; }
-  .top-nav button { padding: 8px 14px; border-radius: 999px; font-weight: 600; color: var(--dim); }
+  .top-nav { display: flex; gap: 4px; width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .top-nav::-webkit-scrollbar { display: none; }
+  @media (min-width: 860px) { .top-nav { width: auto; margin-left: 10px; overflow: visible; } }
+  .top-nav button { padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: 14px; color: var(--dim); white-space: nowrap; }
   .top-nav button.active { background: var(--glass-strong); color: var(--text); }
-  @media (min-width: 820px) { .top-nav { display: flex; } }
   .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 15px;
-    transition: transform 0.15s ease, filter 0.15s ease;
-  }
+  .lang-btn { padding: 7px 12px; border-radius: 999px; font-weight: 800; font-size: 13px; background: var(--glass-strong); border: 1px solid var(--glass-border); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 15px; transition: transform 0.15s ease; }
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(124, 58, 237, 0.42); }
   .btn-glass { color: var(--text); }
-  .btn-on-dark { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); color: #fff; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
-  main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 140px; width: 100%; }
-  @media (min-width: 820px) { main { padding-left: 28px; padding-right: 28px; } }
-  .featured {
-    position: relative; border-radius: 34px; overflow: hidden; min-height: 480px;
-    display: flex; margin-top: 10px; border: 1px solid var(--glass-border); box-shadow: var(--shadow);
-  }
+  .btn-on-dark { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); color: #fff; backdrop-filter: blur(14px); }
+  main { max-width: 1280px; margin: 0 auto; padding: 18px 16px 140px; width: 100%; }
+  @media (min-width: 860px) { main { padding-left: 28px; padding-right: 28px; } }
+  .featured { position: relative; border-radius: 34px; overflow: hidden; min-height: 460px; display: flex; margin-top: 10px; border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
   .featured .bg { position: absolute; inset: 0; }
   .featured .bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .featured .scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,6,24,0.92) 8%, rgba(4,6,24,0.38) 54%, rgba(4,6,24,0.14)); }
   .featured .content { position: relative; align-self: flex-end; padding: 26px 22px 28px; color: #fff; width: 100%; }
-  @media (min-width: 820px) { .featured .content { padding: 38px 40px 40px; } }
-  .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #67e8f9; margin: 0; }
-  .featured h1 { font-size: clamp(32px, 6vw, 56px); line-height: 1.04; font-weight: 900; letter-spacing: -0.025em; margin: 10px 0 0; max-width: 720px; }
+  @media (min-width: 860px) { .featured .content { padding: 38px 40px 40px; } }
+  .kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; color: #67e8f9; margin: 0; }
+  .featured h1 { font-size: clamp(30px, 6vw, 54px); line-height: 1.04; font-weight: 900; margin: 10px 0 0; max-width: 720px; }
   .featured .syn { max-width: 580px; color: rgba(255,255,255,0.86); line-height: 1.55; margin: 12px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--dim); margin-top: 12px; }
   .featured .meta { color: rgba(255,255,255,0.88); }
-  .meta .rating { color: var(--amber); font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+  .meta .rating { color: var(--amber); font-weight: 800; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
-  .hero-actions .btn { padding: 13px 26px; font-size: 16px; }
   .dots { display: flex; gap: 6px; margin-top: 20px; }
-  .dots button { height: 22px; min-height: 22px; padding: 8px 0; }
-  .dots .dot { display: block; height: 6px; width: 12px; border-radius: 999px; background: rgba(255,255,255,0.4); transition: all 0.25s ease; }
+  .dots button { height: 22px; padding: 8px 0; }
+  .dots .dot { display: block; height: 6px; width: 12px; border-radius: 999px; background: rgba(255,255,255,0.4); transition: all 0.25s; }
   .dots button.active .dot { width: 30px; background: #fff; }
   .row-section { margin-top: 34px; }
   .row-head { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 14px; }
-  .row-section h2 { font-size: 20px; font-weight: 850; letter-spacing: -0.015em; margin: 0; }
+  .row-section h2 { font-size: 20px; font-weight: 850; margin: 0; }
   .poster-row { display: flex; gap: 14px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: none; }
   .poster-row::-webkit-scrollbar { display: none; }
-  .poster-card { width: 130px; flex: none; text-align: left; padding: 0; }
-  @media (min-width: 820px) { .poster-card { width: 160px; } }
-  .poster-art {
-    position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden;
-    border: 1px solid var(--glass-border); box-shadow: 0 10px 24px rgba(2,6,23,0.35); background: #111;
-  }
+  .poster-card { width: 130px; flex: none; text-align: start; padding: 0; }
+  @media (min-width: 860px) { .poster-card { width: 160px; } }
+  .poster-art { position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 10px 24px rgba(2,6,23,0.35); background: #111; }
   .poster-art img { width: 100%; height: 100%; object-fit: cover; }
-  .badge {
-    position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
-    font-size: 11px; font-weight: 800; background: rgba(4,6,24,0.7); color: #fff; backdrop-filter: blur(8px);
-  }
-  .warn-badge {
-    position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px;
-    font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.92); color: #1c1917;
-  }
+  .badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(4,6,24,0.7); color: #fff; backdrop-filter: blur(8px); }
+  .warn-badge { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.92); color: #1c1917; }
   .poster-title { margin-top: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .poster-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
-  .search-wrap { position: relative; flex: 1; max-width: 300px; }
+  .search-wrap { position: relative; flex: 1; min-width: 160px; max-width: 320px; }
   .search-wrap input { width: 100%; padding: 9px 14px 9px 38px; border-radius: 999px; background: var(--input); border: 1px solid var(--glass-border); outline: none; }
   .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; opacity: 0.75; }
   .loading { padding: 40px; text-align: center; color: var(--dim); }
 
-  /* MODAL */
-  .modal-backdrop {
-    position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.86);
-    backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px;
-  }
+  .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 12px; }
   .modal-backdrop.open { display: flex; }
-  .modal {
-    width: 100%; max-width: 940px; max-height: 92vh; overflow: auto; border-radius: 28px;
-    background: #080d1e; border: 1px solid var(--glass-border); color: var(--text);
-    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
-  }
+  .modal { width: 100%; max-width: 940px; max-height: 93vh; overflow: auto; border-radius: 26px; background: #080d1e; border: 1px solid var(--glass-border); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,0.7); }
   .modal-media { position: relative; background: #000; }
-  .player-shell {
-    width: 100%; aspect-ratio: 16 / 9; background: #000;
-    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
-  }
-  .player-shell iframe, .player-shell video {
-    width: 100%; height: 100%; border: 0; background: #000; display: block;
-  }
-  .player-shell video { object-fit: contain; }
-  .modal-close {
-    position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%;
-    background: rgba(0,0,0,0.7); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 5;
-  }
-  .modal-body { padding: 20px 22px 26px; }
-  .modal-body h2 { margin: 6px 0 8px; font-size: 26px; }
+  .player-shell { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+  .player-shell iframe { width: 100%; height: 100%; border: 0; background: #000; display: block; }
+  .modal-close { position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.72); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 6; }
+  .modal-body { padding: 18px 20px 24px; }
+  .modal-body h2 { margin: 6px 0 8px; font-size: 25px; }
   .modal-body p { color: var(--dim); line-height: 1.55; margin: 10px 0 0; }
-  .theatrical-warning {
-    margin-top: 12px; padding: 10px 14px; border-radius: 12px;
-    background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5);
-    color: #fde68a; font-size: 13.5px; font-weight: 600; display: none;
-  }
+  .theatrical-warning { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; font-size: 13px; font-weight: 600; display: none; }
   .tabs { display: flex; gap: 8px; margin: 16px 0 12px; flex-wrap: wrap; align-items: center; }
-  .tab {
-    padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
-    background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim);
-  }
+  .tab { padding: 8px 15px; border-radius: 999px; font-weight: 700; font-size: 14px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim); }
   .tab.active { background: var(--glass-strong); color: var(--text); }
-  .stream-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
-  .stream-controls select {
-    padding: 8px 12px; border-radius: 10px; background: var(--input);
-    border: 1px solid var(--glass-border); outline: none; cursor: pointer;
-  }
+  .stream-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .stream-controls select { padding: 8px 10px; border-radius: 10px; background: var(--input); border: 1px solid var(--glass-border); outline: none; max-width: 190px; }
   .provider-note { font-size: 12px; color: var(--dim); margin-top: 8px; }
+  .sub-status { font-size: 12px; color: #67e8f9; margin-top: 4px; min-height: 16px; }
 </style>
 </head>
 <body>
 
 <div class="backdrop" aria-hidden="true">
-  <div class="orb orb-a"></div>
-  <div class="orb orb-b"></div>
-  <div class="orb orb-c"></div>
+  <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
 </div>
 
 <header>
   <div class="header-bar glass">
     <div class="wordmark">Luma<span class="play">Play</span></div>
     <nav class="top-nav" id="navTabs">
-      <button class="active" data-tab="home">Home</button>
-      <button data-tab="movie">Movies</button>
-      <button data-tab="tv">Series</button>
-      <button data-tab="anime">Anime</button>
+      <button class="active" data-tab="home" data-i18n="home">Home</button>
+      <button data-tab="movie" data-i18n="movies">Movies</button>
+      <button data-tab="tv" data-i18n="series">Series</button>
+      <button data-tab="anime" data-i18n="anime">Anime</button>
+      <button data-tab="list" data-i18n="myList">My List</button>
     </nav>
     <div class="header-actions">
       <div class="search-wrap glass-soft">
@@ -227,6 +144,7 @@
         </svg>
         <input id="searchInput" type="search" placeholder="Search titles..." aria-label="Search" />
       </div>
+      <button class="lang-btn" id="langBtn">EN / ع</button>
     </div>
   </div>
 </header>
@@ -269,33 +187,43 @@
       <div class="tabs">
         <button class="tab active" id="tabWatch">▶ Watch</button>
         <button class="tab" id="tabTrailer">🎬 Trailer</button>
+        <button class="tab" id="tabListBtn">＋ My List</button>
       </div>
 
       <div id="streamControls" class="stream-controls">
-        <label class="dim" style="font-size:13px">Source:</label>
+        <label class="dim" style="font-size:13px" data-i18n="source">Source:</label>
         <select id="providerSelect">
+          <option value="superembed">SuperEmbed (Auto Subs)</option>
           <option value="vidlink">VidLink</option>
-          <option value="superembed">SuperEmbed (Subs)</option>
-          <option value="vidsrc">VidSrc.to</option>
-          <option value="vidsrcxyz">VidSrc.xyz</option>
+          <option value="vidsrcpm">VidSrc.pm</option>
+          <option value="vidsrcto">VidSrc.to</option>
+          <option value="vidfast">VidFast</option>
+          <option value="embedsu">Embed.su</option>
+          <option value="vidcore">VidCore</option>
           <option value="2embed">2Embed</option>
+          <option value="autoembed">AutoEmbed</option>
+          <option value="moviesapi">MoviesAPI</option>
         </select>
-        <label class="dim" style="font-size:13px">Subs:</label>
+        <button class="btn btn-glass glass-soft" id="nextSourceBtn" style="padding:7px 12px;font-size:12.5px">⏭ Next Source</button>
+
+        <label class="dim" style="font-size:13px" data-i18n="subs">Subs:</label>
         <select id="subLangSelect">
+          <option value="ar">العربية (Arabic)</option>
           <option value="en">English</option>
-          <option value="ar">Arabic</option>
-          <option value="fr">French</option>
+          <option value="fr">Français</option>
           <option value="">Off</option>
         </select>
+
         <div id="tvControls" style="display:none; gap:8px; align-items:center">
-          <label class="dim" style="font-size:13px">Season:</label>
-          <select id="seasonSelect" aria-label="Season"></select>
-          <label class="dim" style="font-size:13px">Episode:</label>
-          <select id="episodeSelect" aria-label="Episode"></select>
+          <label class="dim" style="font-size:13px" data-i18n="season">Season:</label>
+          <select id="seasonSelect"></select>
+          <label class="dim" style="font-size:13px" data-i18n="episode">Episode:</label>
+          <select id="episodeSelect"></select>
         </div>
       </div>
+      <div class="sub-status" id="subStatus"></div>
 
-      <p class="provider-note">If a source fails or takes too long to load, switch the Source above.</p>
+      <p class="provider-note">Auto-failover is enabled: if a source times out or fails, it tries the next provider. SuperEmbed loads Arabic/English subtitles automatically from SubDL. Use Brave/uBlock for clean playback.</p>
     </div>
   </div>
 </div>
@@ -306,27 +234,97 @@ const IMG = "https://image.tmdb.org/t/p";
 const POSTER = IMG + "/w500";
 const BACKDROP = IMG + "/w1280";
 
+const PROVIDER_ORDER = [
+  "superembed", "vidlink", "vidsrcpm", "vidsrcto", "vidfast",
+  "embedsu", "vidcore", "2embed", "autoembed", "moviesapi"
+];
+
+const I18N = {
+  en: {
+    home: "Home", movies: "Movies", series: "Series", anime: "Anime", myList: "My List",
+    searchPh: "Search titles...", watch: "▶ Watch Now", trailer: "🎬 Trailer",
+    source: "Source:", subs: "Subs:", season: "Season:", episode: "Episode:",
+    newHD: "🆕 New HD Releases", top10: "🔥 Top 10 Today", animePop: "🌸 Popular Anime",
+    trending: "📈 Trending This Week", popMovies: "🎬 Popular Movies", popTV: "📺 Popular TV Shows",
+    animeSeries: "📺 Popular Anime Series", animeMovies: "🎬 Anime Movies",
+    noList: "Your list is empty. Tap ＋ My List on any title.", resultsFor: "Results for",
+    addList: "＋ My List", inList: "✓ In My List", loading: "Loading…"
+  },
+  ar: {
+    home: "الرئيسية", movies: "أفلام", series: "مسلسلات", anime: "أنمي", myList: "قائمتي",
+    searchPh: "ابحث بالعربية أو الإنجليزية...", watch: "▶ شاهد الآن", trailer: "🎬 الإعلان",
+    source: "المصدر:", subs: "الترجمة:", season: "الموسم:", episode: "الحلقة:",
+    newHD: "🆕 إصدارات HD جديدة", top10: "🔥 الأفضل 10 اليوم", animePop: "🌸 أنمي شائع",
+    trending: "📈 الرائج هذا الأسبوع", popMovies: "🎬 أفلام شائعة", popTV: "📺 مسلسلات شائعة",
+    animeSeries: "📺 مسلسلات أنمي", animeMovies: "🎬 أفلام أنمي",
+    noList: "قائمتك فارغة. اضغط ＋ قائمتي على أي عنوان.", resultsFor: "نتائج البحث عن",
+    addList: "＋ قائمتي", inList: "✓ في قائمتي", loading: "جاري التحميل…"
+  }
+};
+
 const $ = id => document.getElementById(id);
 
 const state = {
   tab: "home",
   query: "",
+  lang: localStorage.getItem("luma_lang") || (navigator.language.startsWith("ar") ? "ar" : "en"),
   featured: [],
   featuredIndex: 0,
   currentItem: null,
   currentMode: "watch",
   currentSeasons: [],
   seasonEpisodeCache: {},
-  currentDetails: null
+  subCache: {},
+  deadProviders: new Set(JSON.parse(sessionStorage.getItem("luma_dead_prov") || "[]")),
+  streamTimer: null
 };
 
 const FALLBACK_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent(
   `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="600"><rect width="400" height="600" fill="#111827"/><text x="50%" y="50%" fill="#64748b" font-family="sans-serif" font-size="22" text-anchor="middle">No Poster</text></svg>`
 );
 
+const T = () => I18N[state.lang] || I18N.en;
+
+function tmdbLang() {
+  return state.lang === "ar" ? "ar" : "en-US";
+}
+
+/* ---------- WATCHLIST (localStorage, free, works immediately) ---------- */
+function getWatchlist() {
+  try { return JSON.parse(localStorage.getItem("luma_watchlist") || "[]"); }
+  catch { return []; }
+}
+function saveWatchlist(arr) {
+  localStorage.setItem("luma_watchlist", JSON.stringify(arr));
+}
+function isInWatchlist(item) {
+  return getWatchlist().some(x => x.id === item.id && x.media_type === typeOf(item));
+}
+function toggleWatchlist(item) {
+  const list = getWatchlist();
+  const idx = list.findIndex(x => x.id === item.id && x.media_type === typeOf(item));
+  if (idx >= 0) {
+    list.splice(idx, 1);
+    saveWatchlist(list);
+    return false;
+  }
+  list.unshift({
+    id: item.id,
+    media_type: typeOf(item),
+    title: titleOf(item),
+    poster_path: item.poster_path || null,
+    release_date: dateOf(item),
+    first_air_date: item.first_air_date || null,
+    vote_average: item.vote_average || 0
+  });
+  saveWatchlist(list);
+  return true;
+}
+
 async function tmdb(path, params = {}) {
   const url = new URL(API_BASE, window.location.origin);
   url.searchParams.set("path", path);
+  url.searchParams.set("language", tmdbLang());
   Object.entries(params).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== "") url.searchParams.set(k, v);
   });
@@ -356,73 +354,102 @@ function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "") {
   const id = item.id;
   const subParam = subUrl ? `&sub_url=${encodeURIComponent(subUrl)}&sub_label=Subs` : "";
 
-  if (provider === "vidlink") {
-    if (type === "tv") {
-      return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
-    }
-    return `https://vidlink.pro/movie/${id}?autoplay=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
-  }
   if (provider === "superembed") {
     if (type === "tv") return `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}${subParam}`;
     return `https://multiembed.mov/?video_id=${id}&tmdb=1${subParam}`;
   }
-  if (provider === "vidsrc") {
+  if (provider === "vidlink") {
+    if (type === "tv") return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
+    return `https://vidlink.pro/movie/${id}?autoplay=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
+  }
+  if (provider === "vidsrcpm") {
+    if (type === "tv") return `https://vidsrc.pm/embed/tv/${id}/${season}/${episode}`;
+    return `https://vidsrc.pm/embed/movie/${id}`;
+  }
+  if (provider === "vidsrcto") {
     if (type === "tv") return `https://vidsrc.to/embed/tv/${id}/${season}/${episode}`;
     return `https://vidsrc.to/embed/movie/${id}`;
   }
-  if (provider === "vidsrcxyz") {
-    if (type === "tv") return `https://vidsrc.xyz/embed/tv/${id}/${season}/${episode}`;
-    return `https://vidsrc.xyz/embed/movie/${id}`;
+  if (provider === "vidfast") {
+    if (type === "tv") return `https://vidfast.vc/tv/${id}/${season}/${episode}?autoPlay=true`;
+    return `https://vidfast.vc/movie/${id}?autoPlay=true`;
+  }
+  if (provider === "embedsu") {
+    if (type === "tv") return `https://embed.su/embed/tv/${id}/${season}/${episode}`;
+    return `https://embed.su/embed/movie/${id}`;
+  }
+  if (provider === "vidcore") {
+    if (type === "tv") return `https://vidcore.org/embed/tv/${id}/${season}/${episode}`;
+    return `https://vidcore.org/embed/movie/${id}`;
   }
   if (provider === "2embed") {
     if (type === "tv") return `https://www.2embed.cc/embedtv/${id}&s=${season}&e=${episode}`;
     return `https://www.2embed.cc/embed/${id}`;
   }
+  if (provider === "autoembed") {
+    if (type === "tv") return `https://autoembed.co/tv/tmdb/${id}-${season}-${episode}`;
+    return `https://autoembed.co/movie/tmdb/${id}`;
+  }
+  if (provider === "moviesapi") {
+    if (type === "tv") return `https://moviesapi.to/tv/${id}-${season}-${episode}`;
+    return `https://moviesapi.to/movie/${id}`;
+  }
   return "";
 }
 
-async function fetchSubtitleUrl(item, lang) {
-  if (!lang) return "";
+/* ---------- SUBDL SUBTITLES ---------- */
+async function fetchSubtitleFromSubdl(item, lang) {
+  if (!lang) return null;
+  const type = typeOf(item);
+  const season = getSelectedSeason();
+  const episode = getSelectedEpisode();
+  const key = `${item.id}-${type}-${season}-${episode}-${lang}`;
+  if (state.subCache[key] !== undefined) return state.subCache[key];
+
+  const qs = new URLSearchParams({
+    mode: "json",
+    tmdb_id: String(item.id),
+    type,
+    lang
+  });
+  if (type === "tv") {
+    qs.set("season", String(season));
+    qs.set("episode", String(episode));
+  }
+
   try {
-    const type = typeOf(item);
-    const qs = new URLSearchParams({ id: String(item.id), language: lang });
-    if (type === "tv") {
-      qs.set("season", String(getSelectedSeason()));
-      qs.set("episode", String(getSelectedEpisode()));
-    }
-    const res = await fetch("https://sub.wyzie.io/search?" + qs.toString());
-    if (!res.ok) return "";
+    const res = await fetch(`/api/subs?${qs.toString()}`);
     const data = await res.json();
-    if (Array.isArray(data) && data.length && data[0].url) return data[0].url;
-    if (data && data.url) return data.url;
+    if (data && data.ok && data.subs && data.subs.length) {
+      const url = window.location.origin + data.subs[0].proxy_url;
+      state.subCache[key] = url;
+      return url;
+    }
   } catch (e) {}
-  return "";
+  state.subCache[key] = null;
+  return null;
 }
 
+/* ---------- SEASONS / EPISODES ---------- */
 function getSelectedSeason() {
   const val = parseInt($("seasonSelect").value, 10);
   return Number.isFinite(val) && val >= 1 ? val : 1;
 }
-
 function getSelectedEpisode() {
   const val = parseInt($("episodeSelect").value, 10);
   return Number.isFinite(val) && val >= 1 ? val : 1;
 }
 
-/* ---------- ACCURATE SEASON / EPISODE DROPDOWNS ---------- */
 function populateSeasons(seasons) {
   state.currentSeasons = (seasons || [])
     .filter(s => Number(s.season_number) >= 1)
     .sort((a, b) => Number(a.season_number) - Number(b.season_number));
 
-  const seasonSelect = $("seasonSelect");
-  seasonSelect.innerHTML = "";
+  const sel = $("seasonSelect");
+  sel.innerHTML = "";
 
   if (!state.currentSeasons.length) {
-    const opt = document.createElement("option");
-    opt.value = "1";
-    opt.textContent = "Season 1";
-    seasonSelect.appendChild(opt);
+    sel.innerHTML = `<option value="1">1</option>`;
     populateEpisodes(1, 1);
     return;
   }
@@ -430,56 +457,62 @@ function populateSeasons(seasons) {
   state.currentSeasons.forEach(s => {
     const opt = document.createElement("option");
     opt.value = String(s.season_number);
-    const epCount = s.episode_count ? ` (${s.episode_count} eps)` : "";
-    opt.textContent = `Season ${s.season_number}${epCount}`;
-    seasonSelect.appendChild(opt);
+    opt.textContent = `${state.lang === "ar" ? "الموسم" : "Season"} ${s.season_number}${s.episode_count ? ` (${s.episode_count})` : ""}`;
+    sel.appendChild(opt);
   });
 
-  seasonSelect.value = String(state.currentSeasons[0].season_number);
+  sel.value = String(state.currentSeasons[0].season_number);
   populateEpisodes(Number(state.currentSeasons[0].season_number), 1);
 }
 
 async function populateEpisodes(seasonNumber, preselect = 1) {
   const seasonObj = state.currentSeasons.find(s => Number(s.season_number) === Number(seasonNumber));
-  let count = seasonObj && seasonObj.episode_count ? Number(seasonObj.episode_count) : 0;
-
-  // If we already have exact episodes cached, use that count
+  let count = seasonObj && seasonObj.episode_count ? Number(seasonObj.episode_count) : 1;
   const cacheKey = `${state.currentItem?.id}-s${seasonNumber}`;
-  if (state.seasonEpisodeCache[cacheKey]) {
-    count = state.seasonEpisodeCache[cacheKey];
-  }
+  if (state.seasonEpisodeCache[cacheKey]) count = state.seasonEpisodeCache[cacheKey];
 
   const fill = (n) => {
-    const epSelect = $("episodeSelect");
-    epSelect.innerHTML = "";
+    const epSel = $("episodeSelect");
+    epSel.innerHTML = "";
     const total = Math.max(1, Number(n) || 1);
     for (let i = 1; i <= total; i++) {
       const opt = document.createElement("option");
       opt.value = String(i);
-      opt.textContent = `Episode ${i}`;
-      epSelect.appendChild(opt);
+      opt.textContent = `${state.lang === "ar" ? "الحلقة" : "Episode"} ${i}`;
+      epSel.appendChild(opt);
     }
-    const clamped = Math.min(Math.max(1, preselect), total);
-    epSelect.value = String(clamped);
+    epSel.value = String(Math.min(Math.max(1, preselect), total));
   };
 
-  // Fill immediately from TMDB season summary so UI isn't empty
-  fill(count || 1);
+  fill(count);
 
-  // Fetch exact season details to guarantee 100% accurate episode count
   if (state.currentItem && typeOf(state.currentItem) === "tv") {
     try {
       const data = await tmdb(`/tv/${state.currentItem.id}/season/${seasonNumber}`);
       const exact = (data.episodes && data.episodes.length) || data.episode_count || count;
       if (exact && exact > 0) {
         state.seasonEpisodeCache[cacheKey] = exact;
+        const cur = getSelectedEpisode();
         fill(exact);
-        // Keep current selection if still valid
-        const currentEp = getSelectedEpisode();
-        $("episodeSelect").value = String(Math.min(currentEp, exact));
+        $("episodeSelect").value = String(Math.min(cur, exact));
       }
     } catch (e) {}
   }
+}
+
+/* ---------- I18N APPLY ---------- */
+function applyI18n() {
+  const t = T();
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = state.lang === "ar" ? "rtl" : "ltr";
+  $("langBtn").textContent = state.lang === "ar" ? "ع / EN" : "EN / ع";
+  $("searchInput").placeholder = t.searchPh;
+  $("heroWatchBtn").textContent = t.watch;
+  $("heroTrailerBtn").textContent = t.trailer;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (t[k]) el.textContent = t[k];
+  });
 }
 
 /* ---------- HERO ---------- */
@@ -494,9 +527,8 @@ function renderHero() {
     <span class="rating">★ ${ratingOf(item)}</span>
     <span>${(dateOf(item) || "").slice(0, 4)}</span>
     <span>•</span>
-    <span>${typeOf(item) === "tv" ? "TV Series" : "Movie"}</span>
-    <span>•</span>
-    <span>HD</span>`;
+    <span>${typeOf(item) === "tv" ? (state.lang === "ar" ? "مسلسل" : "TV Series") : (state.lang === "ar" ? "فيلم" : "Movie")}</span>
+    <span>•</span><span>HD</span>`;
 
   const dots = $("heroDots");
   dots.innerHTML = "";
@@ -521,7 +553,7 @@ function makeCard(item) {
     <div class="poster-art">
       <img loading="lazy" src="${posterOf(item)}" alt="${titleOf(item)}" />
       <span class="badge">★ ${ratingOf(item)}</span>
-      ${warn ? `<span class="warn-badge">⚠️ Theatrical</span>` : ""}
+      ${warn ? `<span class="warn-badge">⚠️ CAM?</span>` : ""}
     </div>
     <div class="poster-title">${titleOf(item)}</div>
     <div class="poster-sub">${(dateOf(item) || "").slice(0, 4)} • ${typeOf(item) === "tv" ? "TV" : "Movie"}</div>`;
@@ -533,7 +565,7 @@ function renderRow(title, items) {
   if (!items || !items.length) return null;
   const sec = document.createElement("section");
   sec.className = "row-section";
-  sec.innerHTML = `<div class="row-head"><h2>${title}</h2><span class="dim" style="font-size:13px">${items.length} titles</span></div>`;
+  sec.innerHTML = `<div class="row-head"><h2>${title}</h2><span class="dim" style="font-size:13px">${items.length}</span></div>`;
   const strip = document.createElement("div");
   strip.className = "poster-row";
   items.forEach(i => strip.appendChild(makeCard(i)));
@@ -543,28 +575,20 @@ function renderRow(title, items) {
 
 async function fetchAnimeLists() {
   const [animeTV, animeMovies] = await Promise.all([
-    tmdb("/discover/tv", {
-      with_genres: "16",
-      with_origin_country: "JP",
-      sort_by: "popularity.desc",
-      "vote_count.gte": 20
-    }),
-    tmdb("/discover/movie", {
-      with_genres: "16",
-      with_origin_country: "JP",
-      sort_by: "popularity.desc",
-      "vote_count.gte": 20
-    })
+    tmdb("/discover/tv", { with_genres: "16", with_origin_country: "JP", sort_by: "popularity.desc", "vote_count.gte": 20 }),
+    tmdb("/discover/movie", { with_genres: "16", with_origin_country: "JP", sort_by: "popularity.desc", "vote_count.gte": 20 })
   ]);
-  const tvList = (animeTV.results || []).map(i => ({ ...i, media_type: "tv" }));
-  const movieList = (animeMovies.results || []).map(i => ({ ...i, media_type: "movie" }));
-  return { tvList, movieList };
+  return {
+    tvList: (animeTV.results || []).map(i => ({ ...i, media_type: "tv" })),
+    movieList: (animeMovies.results || []).map(i => ({ ...i, media_type: "movie" }))
+  };
 }
 
 /* ---------- HOME ---------- */
 async function loadHome() {
   const c = $("rowsContainer");
-  c.innerHTML = `<div class="loading">Loading titles…</div>`;
+  const t = T();
+  c.innerHTML = `<div class="loading">${t.loading}</div>`;
   try {
     const today = new Date().toISOString().slice(0, 10);
     const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
@@ -574,12 +598,8 @@ async function loadHome() {
       tmdb("/movie/popular"),
       tmdb("/tv/popular"),
       tmdb("/discover/movie", {
-        with_release_type: "4|5",
-        region: "US",
-        sort_by: "popularity.desc",
-        "vote_count.gte": 15,
-        "release_date.gte": since,
-        "release_date.lte": today
+        with_release_type: "4|5", region: "US", sort_by: "popularity.desc",
+        "vote_count.gte": 15, "release_date.gte": since, "release_date.lte": today
       }),
       fetchAnimeLists()
     ]);
@@ -588,21 +608,19 @@ async function loadHome() {
     state.featuredIndex = 0;
     renderHero();
 
-    const animeCombined = [
-      ...anime.tvList.slice(0, 10),
-      ...anime.movieList.slice(0, 10)
-    ].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+    const animeCombined = [...anime.tvList.slice(0, 10), ...anime.movieList.slice(0, 10)]
+      .sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
 
     c.innerHTML = "";
     [
-      ["🆕 New HD Releases", newHD.results || []],
-      ["🔥 Top 10 Today", (trending.results || []).slice(0, 10)],
-      ["🌸 Popular Anime", animeCombined],
-      ["📈 Trending This Week", trending.results || []],
-      ["🎬 Popular Movies", popMovies.results || []],
-      ["📺 Popular TV Shows", popTV.results || []]
-    ].forEach(([t, items]) => {
-      const row = renderRow(t, items);
+      [t.newHD, newHD.results || []],
+      [t.top10, (trending.results || []).slice(0, 10)],
+      [t.animePop, animeCombined],
+      [t.trending, trending.results || []],
+      [t.popMovies, popMovies.results || []],
+      [t.popTV, popTV.results || []]
+    ].forEach(([title, items]) => {
+      const row = renderRow(title, items);
       if (row) c.appendChild(row);
     });
   } catch (err) {
@@ -610,26 +628,38 @@ async function loadHome() {
   }
 }
 
+/* ---------- CATEGORY ---------- */
 async function loadCategory(type) {
   const c = $("rowsContainer");
-  c.innerHTML = `<div class="loading">Loading…</div>`;
+  const t = T();
+  c.innerHTML = `<div class="loading">${t.loading}</div>`;
   try {
     c.innerHTML = "";
+    if (type === "list") {
+      const list = getWatchlist();
+      if (!list.length) {
+        c.innerHTML = `<div class="loading">${t.noList}</div>`;
+        return;
+      }
+      const row = renderRow(t.myList, list);
+      if (row) c.appendChild(row);
+      return;
+    }
     if (type === "anime") {
       const { tvList, movieList } = await fetchAnimeLists();
-      const r1 = renderRow("📺 Popular Anime Series", tvList);
-      const r2 = renderRow("🎬 Anime Movies", movieList);
+      const r1 = renderRow(t.animeSeries, tvList);
+      const r2 = renderRow(t.animeMovies, movieList);
       if (r1) c.appendChild(r1);
       if (r2) c.appendChild(r2);
       return;
     }
     if (type === "movie") {
       const data = await tmdb("/movie/popular");
-      const row = renderRow("🎬 Popular Movies", data.results || []);
+      const row = renderRow(t.popMovies, data.results || []);
       if (row) c.appendChild(row);
     } else {
       const data = await tmdb("/tv/popular");
-      const row = renderRow("📺 Popular Series", data.results || []);
+      const row = renderRow(t.popTV, data.results || []);
       if (row) c.appendChild(row);
     }
   } catch (err) {
@@ -637,36 +667,53 @@ async function loadCategory(type) {
   }
 }
 
-/* ---------- SEARCH ---------- */
+/* ---------- SEARCH (supports Arabic & English queries) ---------- */
 async function runSearch(q) {
   const c = $("rowsContainer");
+  const t = T();
   if (!q.trim()) return loadHome();
-  c.innerHTML = `<div class="loading">Searching…</div>`;
+  c.innerHTML = `<div class="loading">${t.loading}</div>`;
   try {
-    const data = await tmdb("/search/multi", { query: q });
-    const items = (data.results || []).filter(i => i.media_type === "movie" || i.media_type === "tv");
+    // Search with both selected language and default fallback if Arabic yields 0
+    let data = await tmdb("/search/multi", { query: q, include_adult: "false" });
+    let items = (data.results || []).filter(i => i.media_type === "movie" || i.media_type === "tv");
+
+    if (!items.length && state.lang === "ar") {
+      // retry without language override (in case English query under Arabic UI)
+      const fallback = await fetch(`/api/tmdb?path=/search/multi&query=${encodeURIComponent(q)}&language=en-US&include_adult=false`).then(r => r.json());
+      items = (fallback.results || []).filter(i => i.media_type === "movie" || i.media_type === "tv");
+    }
+
     c.innerHTML = "";
     if (!items.length) {
-      c.innerHTML = `<div class="loading">No results for “${q}”.</div>`;
+      c.innerHTML = `<div class="loading">${state.lang === "ar" ? "لا توجد نتائج" : "No results"} “${q}”.</div>`;
       return;
     }
-    const row = renderRow(`Results for “${q}”`, items);
+    const row = renderRow(`${t.resultsFor} “${q}”`, items);
     if (row) c.appendChild(row);
   } catch (err) {
     c.innerHTML = `<div class="loading">Search failed: ${err.message}</div>`;
   }
 }
 
-/* ---------- DETAILS + STREAM ---------- */
+/* ---------- DETAILS ---------- */
+function updateListButton() {
+  const item = state.currentItem;
+  if (!item) return;
+  const inList = isInWatchlist(item);
+  $("tabListBtn").textContent = inList ? T().inList : T().addList;
+  $("tabListBtn").classList.toggle("active", inList);
+}
+
 async function openDetails(item, mode = "watch") {
   state.currentItem = item;
   state.currentMode = mode;
   state.currentSeasons = [];
-  state.currentDetails = null;
 
   const modal = $("modalBackdrop");
   const type = typeOf(item);
   const id = item.id;
+  const t = T();
 
   $("modalKicker").textContent = (type === "tv" ? "TV SERIES" : "MOVIE") + " // DETAILS";
   $("modalTitle").textContent = titleOf(item);
@@ -674,44 +721,43 @@ async function openDetails(item, mode = "watch") {
     <span class="rating">★ ${ratingOf(item)}</span>
     <span>${(dateOf(item) || "").slice(0, 4)}</span>
     <span>•</span>
-    <span>${type === "tv" ? "TV Series" : "Movie"}</span>`;
-  $("modalDesc").textContent = item.overview || "No description available.";
+    <span>${type === "tv" ? (state.lang === "ar" ? "مسلسل" : "TV Series") : (state.lang === "ar" ? "فيلم" : "Movie")}</span>`;
+  $("modalDesc").textContent = item.overview || (state.lang === "ar" ? "لا يوجد وصف متاح." : "No description available.");
   $("theatricalWarning").style.display = isLikelyTheatricalOnly(item) ? "block" : "none";
   $("tvControls").style.display = type === "tv" ? "flex" : "none";
+  $("subStatus").textContent = "";
 
-  // Set temporary default options for TV before details arrive
   if (type === "tv") {
-    $("seasonSelect").innerHTML = `<option value="1">Season 1</option>`;
-    $("episodeSelect").innerHTML = `<option value="1">Episode 1</option>`;
+    $("seasonSelect").innerHTML = `<option value="1">1</option>`;
+    $("episodeSelect").innerHTML = `<option value="1">1</option>`;
   }
+
+  // Default subtitle language to Arabic
+  $("subLangSelect").value = state.lang === "ar" ? "ar" : "ar";
+  updateListButton();
 
   setModalTab(mode);
   modal.classList.add("open");
 
-  // Fetch full details (and exact seasons for TV)
   try {
     const details = await tmdb(`/${type}/${id}`);
-    state.currentDetails = details;
     if (details.overview) $("modalDesc").textContent = details.overview;
     if (details.vote_average) {
       $("modalMeta").innerHTML = `
         <span class="rating">★ ${details.vote_average.toFixed(1)}</span>
         <span>${(details.release_date || details.first_air_date || "").slice(0, 4)}</span>
         <span>•</span>
-        <span>${type === "tv" ? "TV Series" : "Movie"}</span>
+        <span>${type === "tv" ? (state.lang === "ar" ? "مسلسل" : "TV Series") : (state.lang === "ar" ? "فيلم" : "Movie")}</span>
         ${details.runtime ? `<span>•</span><span>${details.runtime} min</span>` : ""}`;
     }
 
     if (type === "tv" && state.currentItem && state.currentItem.id === id) {
       let seasons = details.seasons || [];
       if (!seasons.length && details.number_of_seasons) {
-        seasons = Array.from({ length: details.number_of_seasons }, (_, i) => ({
-          season_number: i + 1
-        }));
+        seasons = Array.from({ length: details.number_of_seasons }, (_, i) => ({ season_number: i + 1 }));
       }
       populateSeasons(seasons);
-      // Re-render stream with accurate S1E1 / first season
-      if (state.currentMode === "watch") renderStream();
+      if (state.currentMode === "watch") renderStream(true);
     }
   } catch (e) {}
 }
@@ -721,33 +767,92 @@ function setModalTab(mode) {
   $("tabWatch").classList.toggle("active", mode === "watch");
   $("tabTrailer").classList.toggle("active", mode === "trailer");
   $("streamControls").style.display = mode === "watch" ? "flex" : "none";
-  if (mode === "watch") renderStream();
+  if (mode === "watch") renderStream(true);
   else renderTrailer();
 }
 
-async function renderStream() {
+/* ---------- STREAM WITH FAILOVER + SUBDL ---------- */
+function markProviderDead(p) {
+  state.deadProviders.add(p);
+  sessionStorage.setItem("luma_dead_prov", JSON.stringify([...state.deadProviders]));
+}
+
+function pickNextProvider(current) {
+  const idx = PROVIDER_ORDER.indexOf(current);
+  for (let i = 1; i <= PROVIDER_ORDER.length; i++) {
+    const p = PROVIDER_ORDER[(idx + i) % PROVIDER_ORDER.length];
+    if (!state.deadProviders.has(p)) return p;
+  }
+  return PROVIDER_ORDER[0];
+}
+
+async function renderStream(resetProvider = false) {
   const item = state.currentItem;
   if (!item) return;
+  clearTimeout(state.streamTimer);
+
+  if (resetProvider) {
+    const sel = $("providerSelect").value;
+    if (state.deadProviders.has(sel)) {
+      const next = pickNextProvider(sel);
+      $("providerSelect").value = next;
+    }
+  }
+
   const provider = $("providerSelect").value;
   const lang = $("subLangSelect").value;
   const season = getSelectedSeason();
   const episode = getSelectedEpisode();
 
   const slot = $("modalMediaSlot");
-  slot.innerHTML = `<div class="loading" style="color:#fff">Loading stream…</div>`;
+  slot.innerHTML = `<div class="loading" style="color:#fff">${T().loading}</div>`;
+  $("subStatus").textContent = "";
 
   let subUrl = "";
   if (lang && provider === "superembed") {
-    subUrl = await fetchSubtitleUrl(item, lang);
+    $("subStatus").textContent = state.lang === "ar" ? "جاري جلب الترجمة من SubDL..." : "Fetching subtitle from SubDL...";
+    subUrl = await fetchSubtitleFromSubdl(item, lang);
+    if (subUrl) {
+      $("subStatus").textContent = state.lang === "ar"
+        ? `تم تحميل الترجمة (${lang.toUpperCase()})`
+        : `Subtitle loaded (${lang.toUpperCase()})`;
+    } else {
+      $("subStatus").textContent = state.lang === "ar"
+        ? "لم يتم العثور على ترجمة — استخدم زر CC داخل المشغل"
+        : "No external subtitle found — use CC inside player";
+    }
+  } else if (lang && provider !== "superembed") {
+    $("subStatus").textContent = state.lang === "ar"
+      ? "لإظهار الترجمة تلقائياً اختر SuperEmbed أو فعّل CC داخل المشغل"
+      : "For auto Arabic subs pick SuperEmbed or enable CC inside the player";
   }
 
   const url = getStreamUrl(item, provider, season, episode, subUrl);
-  slot.innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  slot.innerHTML = `<iframe id="streamFrame" src="${url}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+
+  let loaded = false;
+  const frame = $("streamFrame");
+  if (frame) {
+    frame.addEventListener("load", () => { loaded = true; clearTimeout(state.streamTimer); });
+  }
+
+  // If iframe doesn't load in 12s, try next provider automatically
+  state.streamTimer = setTimeout(() => {
+    if (!loaded) {
+      markProviderDead(provider);
+      const next = pickNextProvider(provider);
+      if (next && next !== provider) {
+        $("providerSelect").value = next;
+        renderStream();
+      }
+    }
+  }, 12000);
 }
 
 async function renderTrailer() {
   const item = state.currentItem;
   if (!item) return;
+  clearTimeout(state.streamTimer);
   const type = typeOf(item);
   const slot = $("modalMediaSlot");
   slot.innerHTML = `<img src="${backdropOf(item)}" alt="" style="width:100%;height:100%;object-fit:cover" />`;
@@ -762,6 +867,7 @@ async function renderTrailer() {
 }
 
 function closeModal() {
+  clearTimeout(state.streamTimer);
   $("modalBackdrop").classList.remove("open");
   $("modalMediaSlot").innerHTML = "";
 }
@@ -769,22 +875,39 @@ function closeModal() {
 /* ---------- EVENTS ---------- */
 $("modalClose").onclick = closeModal;
 $("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
-
 $("tabWatch").onclick = () => setModalTab("watch");
 $("tabTrailer").onclick = () => setModalTab("trailer");
-$("providerSelect").onchange = () => { if (state.currentMode === "watch") renderStream(); };
-$("subLangSelect").onchange = () => { if (state.currentMode === "watch") renderStream(); };
-
-// Season change -> repopulate exact episodes + reload stream
-$("seasonSelect").onchange = async () => {
-  const seasonNum = getSelectedSeason();
-  await populateEpisodes(seasonNum, 1);
-  if (state.currentMode === "watch") renderStream();
+$("tabListBtn").onclick = () => {
+  if (!state.currentItem) return;
+  toggleWatchlist(state.currentItem);
+  updateListButton();
 };
 
-// Episode change -> reload stream immediately
-$("episodeSelect").onchange = () => {
-  if (state.currentMode === "watch") renderStream();
+$("providerSelect").onchange = () => { if (state.currentMode === "watch") renderStream(false); };
+$("nextSourceBtn").onclick = () => {
+  if (state.currentMode !== "watch") return;
+  const cur = $("providerSelect").value;
+  markProviderDead(cur);
+  const next = pickNextProvider(cur);
+  $("providerSelect").value = next;
+  renderStream(false);
+};
+$("subLangSelect").onchange = () => { if (state.currentMode === "watch") renderStream(false); };
+$("seasonSelect").onchange = async () => {
+  const s = getSelectedSeason();
+  await populateEpisodes(s, 1);
+  if (state.currentMode === "watch") renderStream(false);
+};
+$("episodeSelect").onchange = () => { if (state.currentMode === "watch") renderStream(false); };
+
+$("langBtn").onclick = () => {
+  state.lang = state.lang === "ar" ? "en" : "ar";
+  localStorage.setItem("luma_lang", state.lang);
+  applyI18n();
+  if (state.tab === "home") loadHome();
+  else if (state.tab === "list") loadCategory("list");
+  else loadCategory(state.tab);
+  if (state.query.trim()) runSearch(state.query);
 };
 
 let searchTimer;
@@ -815,6 +938,7 @@ setInterval(() => {
   renderHero();
 }, 7000);
 
+applyI18n();
 loadHome();
 </script>
 </body>
