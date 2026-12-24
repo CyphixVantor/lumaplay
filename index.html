@@ -4,12 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="LumaPlay — Discover trending movies and series." />
+<meta name="description" content="LumaPlay — Discover trending movies, series, and anime." />
 <title>LumaPlay</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
 <style>
   :root {
     color-scheme: light dark;
@@ -29,10 +28,31 @@
       radial-gradient(64% 52% at 50% 108%, rgba(236, 72, 153, 0.34), transparent 64%),
       linear-gradient(160deg, #0b1030 0%, #141038 48%, #06202e 100%);
   }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #d9e2ff;
+      --text: #161c38;
+      --dim: rgba(22, 28, 56, 0.66);
+      --glass: rgba(255, 255, 255, 0.42);
+      --glass-strong: rgba(255, 255, 255, 0.62);
+      --glass-border: rgba(255, 255, 255, 0.7);
+      --input: rgba(255, 255, 255, 0.55);
+      --amber: #d97706;
+      --shadow: 0 18px 44px rgba(76, 80, 180, 0.22);
+      --backdrop:
+        radial-gradient(58% 46% at 12% 0%, rgba(34, 211, 238, 0.55), transparent 62%),
+        radial-gradient(52% 44% at 88% 6%, rgba(167, 139, 250, 0.62), transparent 62%),
+        radial-gradient(64% 52% at 50% 108%, rgba(244, 114, 182, 0.45), transparent 64%),
+        linear-gradient(160deg, #c7d7ff 0%, #e3d8ff 48%, #c9f2ec 100%);
+    }
+  }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
     font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
@@ -44,14 +64,33 @@
   @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(46px, -34px) scale(1.12); } }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
   .fade-in { animation: fadeIn 0.35s ease both; }
-  @media (prefers-reduced-motion: reduce) { .orb, .fade-in { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) {
+    .orb, .fade-in { animation: none; }
+    html { scroll-behavior: auto; }
+  }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   input, select { font: inherit; color: inherit; }
   img { display: block; max-width: 100%; }
-  .glass { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(18px) saturate(1.6); backdrop-filter: blur(18px) saturate(1.6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow); }
-  .glass-soft { background: var(--glass); border: 1px solid var(--glass-border); -webkit-backdrop-filter: blur(14px) saturate(1.5); backdrop-filter: blur(14px) saturate(1.5); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(18px) saturate(1.6);
+    backdrop-filter: blur(18px) saturate(1.6);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), var(--shadow);
+  }
+  .glass-soft {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
   header { position: sticky; top: 0; z-index: 30; padding-top: env(safe-area-inset-top, 0px); }
-  .header-bar { margin: 12px auto 0; max-width: 1240px; width: calc(100% - 24px); display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 22px; }
+  .header-bar {
+    margin: 12px auto 0; max-width: 1240px; width: calc(100% - 24px);
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; border-radius: 22px;
+  }
   .wordmark { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; padding: 4px 2px; white-space: nowrap; }
   .wordmark .play { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .top-nav { display: none; gap: 4px; margin-left: 14px; }
@@ -59,14 +98,21 @@
   .top-nav button.active { background: var(--glass-strong); color: var(--text); }
   @media (min-width: 820px) { .top-nav { display: flex; } }
   .header-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 15px; transition: transform 0.15s ease; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 11px 20px; border-radius: 999px; font-weight: 800; font-size: 15px;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
   .btn:active { transform: scale(0.97); }
   .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(124, 58, 237, 0.42); }
   .btn-glass { color: var(--text); }
-  .btn-on-dark { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); color: #fff; backdrop-filter: blur(14px); }
+  .btn-on-dark { background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.32); color: #fff; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
   main { max-width: 1240px; margin: 0 auto; padding: 18px 16px 140px; width: 100%; }
   @media (min-width: 820px) { main { padding-left: 28px; padding-right: 28px; } }
-  .featured { position: relative; border-radius: 34px; overflow: hidden; min-height: 480px; display: flex; margin-top: 10px; border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+  .featured {
+    position: relative; border-radius: 34px; overflow: hidden; min-height: 480px;
+    display: flex; margin-top: 10px; border: 1px solid var(--glass-border); box-shadow: var(--shadow);
+  }
   .featured .bg { position: absolute; inset: 0; }
   .featured .bg img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
   .featured .scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,6,24,0.92) 8%, rgba(4,6,24,0.38) 54%, rgba(4,6,24,0.14)); }
@@ -77,7 +123,7 @@
   .featured .syn { max-width: 580px; color: rgba(255,255,255,0.86); line-height: 1.55; margin: 12px 0 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 13.5px; font-weight: 600; color: var(--dim); margin-top: 12px; }
   .featured .meta { color: rgba(255,255,255,0.88); }
-  .meta .rating { color: var(--amber); font-weight: 800; }
+  .meta .rating { color: var(--amber); font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; align-items: center; }
   .hero-actions .btn { padding: 13px 26px; font-size: 16px; }
   .dots { display: flex; gap: 6px; margin-top: 20px; }
@@ -91,10 +137,19 @@
   .poster-row::-webkit-scrollbar { display: none; }
   .poster-card { width: 130px; flex: none; text-align: left; padding: 0; }
   @media (min-width: 820px) { .poster-card { width: 160px; } }
-  .poster-art { position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden; border: 1px solid var(--glass-border); box-shadow: 0 10px 24px rgba(2,6,23,0.35); background: #111; }
+  .poster-art {
+    position: relative; aspect-ratio: 2 / 3; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--glass-border); box-shadow: 0 10px 24px rgba(2,6,23,0.35); background: #111;
+  }
   .poster-art img { width: 100%; height: 100%; object-fit: cover; }
-  .badge { position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; background: rgba(4,6,24,0.7); color: #fff; backdrop-filter: blur(8px); }
-  .warn-badge { position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.92); color: #1c1917; }
+  .badge {
+    position: absolute; top: 8px; left: 8px; padding: 3px 8px; border-radius: 999px;
+    font-size: 11px; font-weight: 800; background: rgba(4,6,24,0.7); color: #fff; backdrop-filter: blur(8px);
+  }
+  .warn-badge {
+    position: absolute; top: 8px; right: 8px; padding: 3px 7px; border-radius: 8px;
+    font-size: 10px; font-weight: 800; background: rgba(245, 158, 11, 0.92); color: #1c1917;
+  }
   .poster-title { margin-top: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .poster-sub { font-size: 12px; color: var(--dim); margin-top: 2px; }
   .search-wrap { position: relative; flex: 1; max-width: 300px; }
@@ -102,32 +157,50 @@
   .search-wrap svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; opacity: 0.75; }
   .loading { padding: 40px; text-align: center; color: var(--dim); }
 
-  /* MODAL + LOCAL-STYLE PLAYER */
-  .modal-backdrop { position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.88); backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px; }
+  /* MODAL */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100; background: rgba(2, 6, 23, 0.86);
+    backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 16px;
+  }
   .modal-backdrop.open { display: flex; }
-  .modal { width: 100%; max-width: 980px; max-height: 93vh; overflow: auto; border-radius: 28px; background: #080d1e; border: 1px solid var(--glass-border); color: var(--text); box-shadow: 0 30px 80px rgba(0,0,0,0.75); }
+  .modal {
+    width: 100%; max-width: 940px; max-height: 92vh; overflow: auto; border-radius: 28px;
+    background: #080d1e; border: 1px solid var(--glass-border); color: var(--text);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+  }
   .modal-media { position: relative; background: #000; }
-  .player-shell { width: 100%; aspect-ratio: 16 / 9; background: #000; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-  .player-shell iframe, .player-shell video { width: 100%; height: 100%; border: 0; background: #000; display: block; }
+  .player-shell {
+    width: 100%; aspect-ratio: 16 / 9; background: #000;
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .player-shell iframe, .player-shell video {
+    width: 100%; height: 100%; border: 0; background: #000; display: block;
+  }
   .player-shell video { object-fit: contain; }
-  .player-shell.auto-ratio { aspect-ratio: auto; height: min(70vh, 520px); }
-  .modal-close { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.72); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 5; }
+  .modal-close {
+    position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; border-radius: 50%;
+    background: rgba(0,0,0,0.7); color: #fff; display: flex; align-items: center; justify-content: center; z-index: 5;
+  }
   .modal-body { padding: 20px 22px 26px; }
   .modal-body h2 { margin: 6px 0 8px; font-size: 26px; }
   .modal-body p { color: var(--dim); line-height: 1.55; margin: 10px 0 0; }
-  .theatrical-warning { margin-top: 12px; padding: 10px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; font-size: 13.5px; font-weight: 600; display: none; }
+  .theatrical-warning {
+    margin-top: 12px; padding: 10px 14px; border-radius: 12px;
+    background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fde68a; font-size: 13.5px; font-weight: 600; display: none;
+  }
   .tabs { display: flex; gap: 8px; margin: 16px 0 12px; flex-wrap: wrap; align-items: center; }
-  .tab { padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px; background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim); }
+  .tab {
+    padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: 14px;
+    background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim);
+  }
   .tab.active { background: var(--glass-strong); color: var(--text); }
-  .quality-bar { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; }
-  .q-btn { padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800; background: var(--glass); border: 1px solid var(--glass-border); color: var(--dim); }
-  .q-btn.active { background: var(--grad); color: #fff; border-color: transparent; }
   .stream-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
-  .stream-controls select, .stream-controls input { padding: 8px 12px; border-radius: 10px; background: var(--input); border: 1px solid var(--glass-border); outline: none; }
-  .stream-controls input[type="number"] { width: 84px; }
+  .stream-controls select {
+    padding: 8px 12px; border-radius: 10px; background: var(--input);
+    border: 1px solid var(--glass-border); outline: none; cursor: pointer;
+  }
   .provider-note { font-size: 12px; color: var(--dim); margin-top: 8px; }
-  .native-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; padding: 8px 12px; border-radius: 14px; background: var(--glass); border: 1px solid var(--glass-border); }
-  .native-controls button { padding: 6px 12px; border-radius: 10px; background: var(--glass-strong); font-size: 13px; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -145,6 +218,7 @@
       <button class="active" data-tab="home">Home</button>
       <button data-tab="movie">Movies</button>
       <button data-tab="tv">Series</button>
+      <button data-tab="anime">Anime</button>
     </nav>
     <div class="header-actions">
       <div class="search-wrap glass-soft">
@@ -195,19 +269,13 @@
       <div class="tabs">
         <button class="tab active" id="tabWatch">▶ Watch</button>
         <button class="tab" id="tabTrailer">🎬 Trailer</button>
-        <div class="quality-bar" id="qualityBar">
-          <button class="q-btn active" data-q="auto">Auto</button>
-          <button class="q-btn" data-q="4k">4K</button>
-          <button class="q-btn" data-q="1080p">1080p</button>
-          <button class="q-btn" data-q="720p">720p</button>
-        </div>
       </div>
 
       <div id="streamControls" class="stream-controls">
         <label class="dim" style="font-size:13px">Source:</label>
         <select id="providerSelect">
-          <option value="vidlink">VidLink (HD/4K)</option>
-          <option value="superembed">SuperEmbed (HD + Subs)</option>
+          <option value="vidlink">VidLink</option>
+          <option value="superembed">SuperEmbed (Subs)</option>
           <option value="vidsrc">VidSrc.to</option>
           <option value="vidsrcxyz">VidSrc.xyz</option>
           <option value="2embed">2Embed</option>
@@ -220,24 +288,14 @@
           <option value="">Off</option>
         </select>
         <div id="tvControls" style="display:none; gap:8px; align-items:center">
-          <label class="dim" style="font-size:13px">S:</label>
-          <input id="seasonInput" type="number" min="1" value="1" />
-          <label class="dim" style="font-size:13px">E:</label>
-          <input id="episodeInput" type="number" min="1" value="1" />
-          <button class="btn btn-glass glass-soft" id="updateStreamBtn" style="padding:7px 14px;font-size:13px">Load Episode</button>
+          <label class="dim" style="font-size:13px">Season:</label>
+          <select id="seasonSelect" aria-label="Season"></select>
+          <label class="dim" style="font-size:13px">Episode:</label>
+          <select id="episodeSelect" aria-label="Episode"></select>
         </div>
       </div>
 
-      <div class="native-controls" id="nativeControls" style="display:none">
-        <button id="btnPlay">Play/Pause</button>
-        <button id="btnMute">Mute</button>
-        <button id="btnPip">PiP</button>
-        <button id="btnFs">Fullscreen</button>
-        <button id="btnRatio">Fit Ratio</button>
-        <button id="btnSpeed">Speed 1x</button>
-      </div>
-
-      <p class="provider-note">Cross-origin embeds cannot be re-skinned by the website; quality (4K/1080p/720p) depends on the selected source. For a fully local-style player UI, a direct HLS/MP4 stream URL is required (browser CORS applies).</p>
+      <p class="provider-note">If a source fails or takes too long to load, switch the Source above.</p>
     </div>
   </div>
 </div>
@@ -257,9 +315,9 @@ const state = {
   featuredIndex: 0,
   currentItem: null,
   currentMode: "watch",
-  quality: "auto",
-  hls: null,
-  speed: 1
+  currentSeasons: [],
+  seasonEpisodeCache: {},
+  currentDetails: null
 };
 
 const FALLBACK_POSTER = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -293,17 +351,16 @@ function isLikelyTheatricalOnly(item) {
 }
 
 /* ---------- STREAM URLS ---------- */
-function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "", quality = "auto") {
+function getStreamUrl(item, provider, season = 1, episode = 1, subUrl = "") {
   const type = typeOf(item);
   const id = item.id;
-  const qParam = quality === "4k" ? "4k" : quality === "1080p" ? "1080" : quality === "720p" ? "720" : "auto";
   const subParam = subUrl ? `&sub_url=${encodeURIComponent(subUrl)}&sub_label=Subs` : "";
 
   if (provider === "vidlink") {
     if (type === "tv") {
-      return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&quality=${qParam}&primaryColor=06b6d4&secondaryColor=8b5cf6`;
+      return `https://vidlink.pro/tv/${id}/${season}/${episode}?autoplay=true&nextbutton=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
     }
-    return `https://vidlink.pro/movie/${id}?autoplay=true&quality=${qParam}&primaryColor=06b6d4&secondaryColor=8b5cf6`;
+    return `https://vidlink.pro/movie/${id}?autoplay=true&primaryColor=06b6d4&secondaryColor=8b5cf6`;
   }
   if (provider === "superembed") {
     if (type === "tv") return `https://multiembed.mov/?video_id=${id}&tmdb=1&s=${season}&e=${episode}${subParam}`;
@@ -330,8 +387,8 @@ async function fetchSubtitleUrl(item, lang) {
     const type = typeOf(item);
     const qs = new URLSearchParams({ id: String(item.id), language: lang });
     if (type === "tv") {
-      qs.set("season", String(parseInt($("seasonInput").value, 10) || 1));
-      qs.set("episode", String(parseInt($("episodeInput").value, 10) || 1));
+      qs.set("season", String(getSelectedSeason()));
+      qs.set("episode", String(getSelectedEpisode()));
     }
     const res = await fetch("https://sub.wyzie.io/search?" + qs.toString());
     if (!res.ok) return "";
@@ -342,71 +399,87 @@ async function fetchSubtitleUrl(item, lang) {
   return "";
 }
 
-/* ---------- NATIVE LOCAL-STYLE PLAYER ---------- */
-function destroyHls() {
-  if (state.hls) {
-    try { state.hls.destroy(); } catch (e) {}
-    state.hls = null;
-  }
+function getSelectedSeason() {
+  const val = parseInt($("seasonSelect").value, 10);
+  return Number.isFinite(val) && val >= 1 ? val : 1;
 }
 
-function mountNativePlayer(streamUrl, poster) {
-  destroyHls();
-  const slot = $("modalMediaSlot");
-  slot.innerHTML = "";
-  const video = document.createElement("video");
-  video.controls = false;
-  video.playsInline = true;
-  video.poster = poster;
-  slot.appendChild(video);
-  $("nativeControls").style.display = "flex";
+function getSelectedEpisode() {
+  const val = parseInt($("episodeSelect").value, 10);
+  return Number.isFinite(val) && val >= 1 ? val : 1;
+}
 
-  if (streamUrl.includes(".m3u8") && window.Hls && Hls.isSupported()) {
-    const hls = new Hls();
-    state.hls = hls;
-    hls.loadSource(streamUrl);
-    hls.attachMedia(video);
-  } else {
-    video.src = streamUrl;
+/* ---------- ACCURATE SEASON / EPISODE DROPDOWNS ---------- */
+function populateSeasons(seasons) {
+  state.currentSeasons = (seasons || [])
+    .filter(s => Number(s.season_number) >= 1)
+    .sort((a, b) => Number(a.season_number) - Number(b.season_number));
+
+  const seasonSelect = $("seasonSelect");
+  seasonSelect.innerHTML = "";
+
+  if (!state.currentSeasons.length) {
+    const opt = document.createElement("option");
+    opt.value = "1";
+    opt.textContent = "Season 1";
+    seasonSelect.appendChild(opt);
+    populateEpisodes(1, 1);
+    return;
   }
 
-  video.play().catch(() => {});
+  state.currentSeasons.forEach(s => {
+    const opt = document.createElement("option");
+    opt.value = String(s.season_number);
+    const epCount = s.episode_count ? ` (${s.episode_count} eps)` : "";
+    opt.textContent = `Season ${s.season_number}${epCount}`;
+    seasonSelect.appendChild(opt);
+  });
 
-  const updateRatio = () => {
-    if (video.videoWidth && video.videoHeight) {
-      const r = video.videoWidth / video.videoHeight;
-      slot.style.aspectRatio = `${r}`;
+  seasonSelect.value = String(state.currentSeasons[0].season_number);
+  populateEpisodes(Number(state.currentSeasons[0].season_number), 1);
+}
+
+async function populateEpisodes(seasonNumber, preselect = 1) {
+  const seasonObj = state.currentSeasons.find(s => Number(s.season_number) === Number(seasonNumber));
+  let count = seasonObj && seasonObj.episode_count ? Number(seasonObj.episode_count) : 0;
+
+  // If we already have exact episodes cached, use that count
+  const cacheKey = `${state.currentItem?.id}-s${seasonNumber}`;
+  if (state.seasonEpisodeCache[cacheKey]) {
+    count = state.seasonEpisodeCache[cacheKey];
+  }
+
+  const fill = (n) => {
+    const epSelect = $("episodeSelect");
+    epSelect.innerHTML = "";
+    const total = Math.max(1, Number(n) || 1);
+    for (let i = 1; i <= total; i++) {
+      const opt = document.createElement("option");
+      opt.value = String(i);
+      opt.textContent = `Episode ${i}`;
+      epSelect.appendChild(opt);
     }
+    const clamped = Math.min(Math.max(1, preselect), total);
+    epSelect.value = String(clamped);
   };
-  video.addEventListener("loadedmetadata", updateRatio);
 
-  $("btnPlay").onclick = () => video.paused ? video.play() : video.pause();
-  $("btnMute").onclick = () => video.muted = !video.muted;
-  $("btnFs").onclick = () => {
-    if (slot.requestFullscreen) slot.requestFullscreen();
-  };
-  $("btnPip").onclick = async () => {
+  // Fill immediately from TMDB season summary so UI isn't empty
+  fill(count || 1);
+
+  // Fetch exact season details to guarantee 100% accurate episode count
+  if (state.currentItem && typeOf(state.currentItem) === "tv") {
     try {
-      if (document.pictureInPictureElement) await document.exitPictureInPicture();
-      else await video.requestPictureInPicture();
+      const data = await tmdb(`/tv/${state.currentItem.id}/season/${seasonNumber}`);
+      const exact = (data.episodes && data.episodes.length) || data.episode_count || count;
+      if (exact && exact > 0) {
+        state.seasonEpisodeCache[cacheKey] = exact;
+        fill(exact);
+        // Keep current selection if still valid
+        const currentEp = getSelectedEpisode();
+        $("episodeSelect").value = String(Math.min(currentEp, exact));
+      }
     } catch (e) {}
-  };
-  $("btnRatio").onclick = () => {
-    slot.classList.toggle("auto-ratio");
-  };
-  $("btnSpeed").onclick = () => {
-    state.speed = state.speed === 1 ? 1.25 : state.speed === 1.25 ? 1.5 : state.speed === 1.5 ? 2 : 1;
-    video.playbackRate = state.speed;
-    $("btnSpeed").textContent = `Speed ${state.speed}x`;
-  };
-
-  // Keyboard shortcuts
-  video.tabIndex = 0;
-  video.onkeydown = e => {
-    if (e.code === "Space") { e.preventDefault(); video.paused ? video.play() : video.pause(); }
-    if (e.key === "f") $("btnFs").click();
-    if (e.key === "m") video.muted = !video.muted;
-  };
+  }
 }
 
 /* ---------- HERO ---------- */
@@ -468,7 +541,27 @@ function renderRow(title, items) {
   return sec;
 }
 
-/* ---------- HOME (silently filters Digital/Blu-ray so CAMs are minimized) ---------- */
+async function fetchAnimeLists() {
+  const [animeTV, animeMovies] = await Promise.all([
+    tmdb("/discover/tv", {
+      with_genres: "16",
+      with_origin_country: "JP",
+      sort_by: "popularity.desc",
+      "vote_count.gte": 20
+    }),
+    tmdb("/discover/movie", {
+      with_genres: "16",
+      with_origin_country: "JP",
+      sort_by: "popularity.desc",
+      "vote_count.gte": 20
+    })
+  ]);
+  const tvList = (animeTV.results || []).map(i => ({ ...i, media_type: "tv" }));
+  const movieList = (animeMovies.results || []).map(i => ({ ...i, media_type: "movie" }));
+  return { tvList, movieList };
+}
+
+/* ---------- HOME ---------- */
 async function loadHome() {
   const c = $("rowsContainer");
   c.innerHTML = `<div class="loading">Loading titles…</div>`;
@@ -476,7 +569,7 @@ async function loadHome() {
     const today = new Date().toISOString().slice(0, 10);
     const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
 
-    const [trending, popMovies, popTV, newHD] = await Promise.all([
+    const [trending, popMovies, popTV, newHD, anime] = await Promise.all([
       tmdb("/trending/all/week"),
       tmdb("/movie/popular"),
       tmdb("/tv/popular"),
@@ -487,17 +580,24 @@ async function loadHome() {
         "vote_count.gte": 15,
         "release_date.gte": since,
         "release_date.lte": today
-      })
+      }),
+      fetchAnimeLists()
     ]);
 
     state.featured = (trending.results || []).slice(0, 5);
     state.featuredIndex = 0;
     renderHero();
 
+    const animeCombined = [
+      ...anime.tvList.slice(0, 10),
+      ...anime.movieList.slice(0, 10)
+    ].sort((a, b) => (b.popularity || 0) - (a.popularity || 0));
+
     c.innerHTML = "";
     [
       ["🆕 New HD Releases", newHD.results || []],
       ["🔥 Top 10 Today", (trending.results || []).slice(0, 10)],
+      ["🌸 Popular Anime", animeCombined],
       ["📈 Trending This Week", trending.results || []],
       ["🎬 Popular Movies", popMovies.results || []],
       ["📺 Popular TV Shows", popTV.results || []]
@@ -514,10 +614,24 @@ async function loadCategory(type) {
   const c = $("rowsContainer");
   c.innerHTML = `<div class="loading">Loading…</div>`;
   try {
-    const data = type === "movie" ? await tmdb("/movie/popular") : await tmdb("/tv/popular");
     c.innerHTML = "";
-    const row = renderRow(type === "movie" ? "🎬 Popular Movies" : "📺 Popular Series", data.results || []);
-    if (row) c.appendChild(row);
+    if (type === "anime") {
+      const { tvList, movieList } = await fetchAnimeLists();
+      const r1 = renderRow("📺 Popular Anime Series", tvList);
+      const r2 = renderRow("🎬 Anime Movies", movieList);
+      if (r1) c.appendChild(r1);
+      if (r2) c.appendChild(r2);
+      return;
+    }
+    if (type === "movie") {
+      const data = await tmdb("/movie/popular");
+      const row = renderRow("🎬 Popular Movies", data.results || []);
+      if (row) c.appendChild(row);
+    } else {
+      const data = await tmdb("/tv/popular");
+      const row = renderRow("📺 Popular Series", data.results || []);
+      if (row) c.appendChild(row);
+    }
   } catch (err) {
     c.innerHTML = `<div class="loading">Failed to load: ${err.message}</div>`;
   }
@@ -536,7 +650,8 @@ async function runSearch(q) {
       c.innerHTML = `<div class="loading">No results for “${q}”.</div>`;
       return;
     }
-    c.appendChild(renderRow(`Results for “${q}”`, items));
+    const row = renderRow(`Results for “${q}”`, items);
+    if (row) c.appendChild(row);
   } catch (err) {
     c.innerHTML = `<div class="loading">Search failed: ${err.message}</div>`;
   }
@@ -546,6 +661,8 @@ async function runSearch(q) {
 async function openDetails(item, mode = "watch") {
   state.currentItem = item;
   state.currentMode = mode;
+  state.currentSeasons = [];
+  state.currentDetails = null;
 
   const modal = $("modalBackdrop");
   const type = typeOf(item);
@@ -559,17 +676,22 @@ async function openDetails(item, mode = "watch") {
     <span>•</span>
     <span>${type === "tv" ? "TV Series" : "Movie"}</span>`;
   $("modalDesc").textContent = item.overview || "No description available.";
-
   $("theatricalWarning").style.display = isLikelyTheatricalOnly(item) ? "block" : "none";
   $("tvControls").style.display = type === "tv" ? "flex" : "none";
-  $("seasonInput").value = 1;
-  $("episodeInput").value = 1;
+
+  // Set temporary default options for TV before details arrive
+  if (type === "tv") {
+    $("seasonSelect").innerHTML = `<option value="1">Season 1</option>`;
+    $("episodeSelect").innerHTML = `<option value="1">Episode 1</option>`;
+  }
 
   setModalTab(mode);
   modal.classList.add("open");
 
+  // Fetch full details (and exact seasons for TV)
   try {
     const details = await tmdb(`/${type}/${id}`);
+    state.currentDetails = details;
     if (details.overview) $("modalDesc").textContent = details.overview;
     if (details.vote_average) {
       $("modalMeta").innerHTML = `
@@ -579,6 +701,18 @@ async function openDetails(item, mode = "watch") {
         <span>${type === "tv" ? "TV Series" : "Movie"}</span>
         ${details.runtime ? `<span>•</span><span>${details.runtime} min</span>` : ""}`;
     }
+
+    if (type === "tv" && state.currentItem && state.currentItem.id === id) {
+      let seasons = details.seasons || [];
+      if (!seasons.length && details.number_of_seasons) {
+        seasons = Array.from({ length: details.number_of_seasons }, (_, i) => ({
+          season_number: i + 1
+        }));
+      }
+      populateSeasons(seasons);
+      // Re-render stream with accurate S1E1 / first season
+      if (state.currentMode === "watch") renderStream();
+    }
   } catch (e) {}
 }
 
@@ -587,7 +721,6 @@ function setModalTab(mode) {
   $("tabWatch").classList.toggle("active", mode === "watch");
   $("tabTrailer").classList.toggle("active", mode === "trailer");
   $("streamControls").style.display = mode === "watch" ? "flex" : "none";
-  $("qualityBar").style.display = mode === "watch" ? "flex" : "none";
   if (mode === "watch") renderStream();
   else renderTrailer();
 }
@@ -595,33 +728,28 @@ function setModalTab(mode) {
 async function renderStream() {
   const item = state.currentItem;
   if (!item) return;
-  destroyHls();
-  $("nativeControls").style.display = "none";
-
   const provider = $("providerSelect").value;
   const lang = $("subLangSelect").value;
-  const season = parseInt($("seasonInput").value, 10) || 1;
-  const episode = parseInt($("episodeInput").value, 10) || 1;
+  const season = getSelectedSeason();
+  const episode = getSelectedEpisode();
 
   const slot = $("modalMediaSlot");
-  slot.style.aspectRatio = "16 / 9";
   slot.innerHTML = `<div class="loading" style="color:#fff">Loading stream…</div>`;
 
   let subUrl = "";
-  if (lang && provider === "superembed") subUrl = await fetchSubtitleUrl(item, lang);
+  if (lang && provider === "superembed") {
+    subUrl = await fetchSubtitleUrl(item, lang);
+  }
 
-  const url = getStreamUrl(item, provider, season, episode, subUrl, state.quality);
+  const url = getStreamUrl(item, provider, season, episode, subUrl);
   slot.innerHTML = `<iframe src="${url}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
 }
 
 async function renderTrailer() {
   const item = state.currentItem;
   if (!item) return;
-  destroyHls();
-  $("nativeControls").style.display = "none";
   const type = typeOf(item);
   const slot = $("modalMediaSlot");
-  slot.style.aspectRatio = "16 / 9";
   slot.innerHTML = `<img src="${backdropOf(item)}" alt="" style="width:100%;height:100%;object-fit:cover" />`;
   try {
     const vids = await tmdb(`/${type}/${item.id}/videos`);
@@ -634,7 +762,6 @@ async function renderTrailer() {
 }
 
 function closeModal() {
-  destroyHls();
   $("modalBackdrop").classList.remove("open");
   $("modalMediaSlot").innerHTML = "";
 }
@@ -642,20 +769,23 @@ function closeModal() {
 /* ---------- EVENTS ---------- */
 $("modalClose").onclick = closeModal;
 $("modalBackdrop").onclick = e => { if (e.target.id === "modalBackdrop") closeModal(); };
+
 $("tabWatch").onclick = () => setModalTab("watch");
 $("tabTrailer").onclick = () => setModalTab("trailer");
 $("providerSelect").onchange = () => { if (state.currentMode === "watch") renderStream(); };
 $("subLangSelect").onchange = () => { if (state.currentMode === "watch") renderStream(); };
-$("updateStreamBtn").onclick = () => { if (state.currentMode === "watch") renderStream(); };
 
-document.querySelectorAll("#qualityBar .q-btn").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll("#qualityBar .q-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    state.quality = btn.dataset.q;
-    if (state.currentMode === "watch") renderStream();
-  };
-});
+// Season change -> repopulate exact episodes + reload stream
+$("seasonSelect").onchange = async () => {
+  const seasonNum = getSelectedSeason();
+  await populateEpisodes(seasonNum, 1);
+  if (state.currentMode === "watch") renderStream();
+};
+
+// Episode change -> reload stream immediately
+$("episodeSelect").onchange = () => {
+  if (state.currentMode === "watch") renderStream();
+};
 
 let searchTimer;
 $("searchInput").addEventListener("input", e => {
